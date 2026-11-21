@@ -1,22 +1,36 @@
 describe('#libde265', () => {
-	// Same "video" tag / re-encode-to-mp4 structural limitation documented
-	// in libmpeg2.js (UVideo.ts hardcodes destination "out.mp4" + transcode
-	// ["c=avc"], so testing any raw video decoder needs an encoder
-	// (ffmpeg-x264_1) in the graph regardless of what's being tested) -
-	// functional-only test (no hash reference) to exercise isobmff demux +
-	// libde265 HEVC decode wiring end to end.
-	it('should decode hevcds_720p30_2M_videoonly.mp4 with worker', (done) => {
-		create_test('video',
-			'universal-video_1',
-			SOLVER,
-			"libde265_1;isobmff_1;libx264_1",
-			TS + "HEVC/hevcds_720p30_2M_videoonly.mp4",
-			null,
-			done,
-			"mp4",
-			false,
-			false
-		);
-	}).timeout(120000);
+	// UVideo.ts hardcodes destination "out.mp4" + transcode ["c=avc"], so
+	// testing any raw video decoder needs an encoder (libx264_1) in the graph
+	// regardless of what's being tested.
+	//
+	// This used to be a functional-only test - it passed whenever the session
+	// ended - and it kept passing for months while libde265 1.1.1 rejected this
+	// file's PPS and produced no picture at all: the output was an MP4 with an
+	// empty video track. The size of the output is the cheapest witness that
+	// pictures came out: a few kilobytes of headers without them, about 18 MB
+	// with the 4267 pictures re-encoded. Decoding and re-encoding 142 s of 720p
+	// takes about 200 s, hence the timeout.
+	//
+	// The file is the one that showed the bug; a shorter clip
+	// (TSU_640x360.mp4) decodes on both libde265 versions and would not.
+	it('should decode the pictures of hevcds_720p30_2M_videoonly.mp4 with worker', (done) => {
+		const v = document.createElement('video', { is: 'universal-video_1' });
+		v.setAttribute('src', TS + "HEVC/hevcds_720p30_2M_videoonly.mp4");
+		v.setAttribute('using', SOLVER);
+		v.setAttribute('with', "libde265_1;isobmff_1;libx264_1");
+		v.setAttribute('script-directory', "http://localhost:9876/base/build/dist/");
+		v.setAttribute('use-worker', "");
+		v.setAttribute('test', "");
+		document.body.appendChild(v);
+		v.decodingPromise
+			.then(src => fetch(src))
+			.then(r => r.arrayBuffer())
+			.then(buf => {
+				console.log(SOLVER + ";libde265_1;isobmff_1;libx264_1 : output of " + buf.byteLength + " bytes");
+				expect(buf.byteLength).to.be.above(1000000);
+				done();
+			})
+			.catch(done);
+	}).timeout(400000);
 
 });
