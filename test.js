@@ -6,7 +6,7 @@ window.TS = 'https://bevara.ddns.net/test-signals/';
  * mm_solver_1.0.1 after the build had moved to 1.0.4, then 1.0.4 after it had
  * moved to 1.0.5, and each time the build went red on 404s for a solver that
  * no longer existed. Bump this with the solver. */
-window.SOLVER = 'mm_solver_1.0.7';
+window.SOLVER = 'mm_solver_1.0.8';
 
 function create_test(tag, extension, using_attribute, with_atribute, test_file, reference_file, done, out, useCache, noWorker) {
   let img;
