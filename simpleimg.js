@@ -7,8 +7,8 @@ describe('#simpleimg', () => {
 	// they were checked twice against Pillow, which also wrote the samples:
 	// once natively, compiling simpleimg.c on the host, and once through the
 	// full pipeline. All ten files came out pixel-identical both times, so the
-	// references below are the pipeline outputs, captured as documented in
-	// AGENTS.md step 7c.
+	// references below are the pipeline outputs, saved as the chain
+	// produced them.
 	//
 	// One caveat, recorded in simpleimg.c as well: XBM's bit polarity here
 	// follows Pillow, where a set bit is white. No second XBM decoder was

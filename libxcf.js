@@ -6,8 +6,8 @@ describe('#libxcf', () => {
 	// Where the reference comes from: both XCF samples store the 192x128 centre
 	// crop of Freedom.png, so the decoder is checked against the image that was
 	// encoded rather than against itself. Both came out at 0 differing bytes
-	// out of 73728. The references below are the pipeline outputs, captured as
-	// documented in AGENTS.md step 7c.
+	// out of 73728. The references below are the pipeline outputs, saved as
+	// the chain produced them.
 	//
 	// The third file in test_signals/XCF, gimp-2-6-file.xcf (from GIMP's own
 	// app/tests/files), is deliberately not tested: the xcftools core rejects

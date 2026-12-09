@@ -12,8 +12,8 @@ describe('#libisac', () => {
 	// with no magic and no sampling rate. Hence srate as an option, 16 kHz
 	// wideband by default, 32 kHz for super-wideband.
 	//
-	// The reference is the pipeline output, captured as AGENTS.md step 7c
-	// describes, checked against the same sources built natively: of 159840
+	// The reference is the pipeline output, saved as the chain produced
+	// it, checked against the same sources built natively: of 159840
 	// samples, 1230 differ and none by more than 1. iSAC main is the floating
 	// point variant of the codec, so that is the arithmetic difference between
 	// an x86-64 and a wasm build, the same order as the Speex result.

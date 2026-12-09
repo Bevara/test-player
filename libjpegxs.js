@@ -2,7 +2,7 @@ describe('#libjpegxs', () => {
 	// JPEG XS (ISO/IEC 21122) through Intel's SVT-JPEG-XS. The library's own
 	// API runs its decoding stages on worker threads, which never start in a
 	// side module; svt-jpeg-xs.patch adds a synchronous decoder that calls the
-	// same stages in order on the caller's thread (AGENTS.md, limit 4).
+	// same stages in order on the caller's thread (side modules have no threads).
 	//
 	// Two ways in, one filter (jxsdec):
 	//  - a .jxs raw codestream, decoded as a still picture (image path);

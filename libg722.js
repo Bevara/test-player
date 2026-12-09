@@ -23,8 +23,8 @@ describe('#libg722', () => {
 	// bits are shifted out of each octet at 56 and 48 kbit/s - which the
 	// filter does, since libg722 expects right-aligned 7- and 6-bit codes.
 	//
-	// The references below are the pipeline outputs, captured as AGENTS.md
-	// step 7c describes, once those comparisons had passed.
+	// The references below are the pipeline outputs, saved as the chain
+	// produced them, once those comparisons had passed.
 	['testcard', 'testcard_trellis'].forEach((name) => {
 		it('should decode G.722 ' + name + '.g722 to wav with worker', (done) => {
 			create_test('audio',

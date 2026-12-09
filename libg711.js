@@ -27,8 +27,8 @@ describe('#libg711', () => {
 	//    28.6 vs 8.0 at 40) - expected, since only one of the two is matched
 	//    to the encoder that produced the file.
 	//
-	// The references below are the pipeline outputs, captured as AGENTS.md
-	// step 7c describes, once those comparisons had passed.
+	// The references below are the pipeline outputs, saved as the chain
+	// produced them, once those comparisons had passed.
 	const cases = [
 		['mu-law (encoding 1)', 'mulaw'],
 		['A-law (encoding 27)', 'alaw'],

@@ -10,7 +10,7 @@ describe('#libilbc', () => {
 	// Where the reference comes from. iLBC is fixed-point, so the decisive
 	// check is against the same library built natively: not one sample of
 	// 80160 differs. That is what this reference is - the pipeline output,
-	// captured as AGENTS.md step 7c describes, after it was shown identical to
+	// saved as the chain produced it, after it was shown identical to
 	// the native decode.
 	//
 	// ffmpeg's own iLBC decoder was used as the second implementation and it

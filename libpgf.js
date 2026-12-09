@@ -11,8 +11,8 @@ describe('#libpgf', () => {
 	// figure IMAGE_FORMATS.md already recorded for a libpgf round trip at that
 	// quality - two independent paths agreeing on the same number.
 	//
-	// The reference below is the lossless pipeline output, captured as
-	// documented in AGENTS.md step 7c.
+	// The reference below is the lossless pipeline output, saved as
+	// the chain produced it.
 	it('should decode testcard_lossless.pgf to rgb with worker', (done) => {
 		create_pixel_test(
 			'img',

@@ -8,8 +8,8 @@ describe('#libjxr', () => {
 	// the decoder's output can be checked against the encoder's input rather
 	// than against itself. It was: decoding this file through the pipeline and
 	// comparing to that crop gave 0 differing bytes out of 196608. The
-	// reference below is that pipeline output, captured as documented in
-	// AGENTS.md step 7c.
+	// reference below is that pipeline output, saved as the chain
+	// produced it.
 	//
 	// The lossy companion (testcard_lossy_q06.jxr) is deliberately not tested
 	// against a fixed reference: it decodes correctly (max deviation 21, mean

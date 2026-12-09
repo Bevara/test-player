@@ -23,7 +23,7 @@ describe('#libmpeghdec', () => {
 	// those architectures' own rounding. Lengths match exactly: 28800 samples
 	// for 0.6 s, 86400 for 1.8 s.
 	//
-	// References are the pipeline output, captured as in AGENTS.md step 7c.
+	// References are the pipeline output, saved as the chain produced it.
 	const files = [
 		'mpegh_cicp_02_baseline_32kbps',
 		'mpegh_cicp_06_baseline_32kbps',

@@ -30,8 +30,8 @@ describe('#libsndfile', () => {
 	//    rejects ("Bad ALAC format flag value of 0"). afconvert's files, which
 	//    set the bit depth there, decode.
 	//
-	// The references below are the pipeline outputs, captured as AGENTS.md
-	// step 7c describes, once those comparisons had passed.
+	// The references below are the pipeline outputs, saved as the chain
+	// produced them, once those comparisons had passed.
 	const cases = [
 		['Creative Voice 8-bit', 'VOC/testcard.voc', 'voc'],
 		['Amiga 8SVX', '8SVX/testcard.8svx', '8svx'],

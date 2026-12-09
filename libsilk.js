@@ -20,8 +20,8 @@ describe('#libsilk', () => {
 	// very file with libopus's SILK was measured at -20 dB SNR against the
 	// SDK's own decode: not a rounding difference, a different format.
 	//
-	// The reference is the pipeline output, captured as AGENTS.md step 7c
-	// describes, after it was shown bit-exact against a natively built SILK
+	// The reference is the pipeline output, saved as the chain produced
+	// it, after it was shown bit-exact against a natively built SILK
 	// SDK decoder: 240000 samples, not one differs.
 	it('should decode testcard.silk to wav with worker', (done) => {
 		create_test('audio',

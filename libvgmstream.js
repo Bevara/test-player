@@ -33,8 +33,8 @@ describe('#libvgmstream', () => {
 	// vgmstream does not read). HCA, ATRAC9 and the Nintendo DSP family beyond
 	// BRSTM have no encoder here.
 	//
-	// The references below are the pipeline outputs, captured as AGENTS.md
-	// step 7c describes, once those comparisons had passed.
+	// The references below are the pipeline outputs, saved as the chain
+	// produced them, once those comparisons had passed.
 	const cases = [
 		['CRI ADX', 'adx'],
 		['Nintendo AST (PCM)', 'ast'],

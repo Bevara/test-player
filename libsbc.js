@@ -10,8 +10,8 @@ describe('#libsbc', () => {
 	//
 	// Where the reference comes from: decoding the same file with ffmpeg, an
 	// independent SBC implementation - 0 differing samples out of 881920.
-	// The reference below is the pipeline output, captured as documented in
-	// AGENTS.md step 7c.
+	// The reference below is the pipeline output, saved as the chain
+	// produced it.
 	it('should decode testcard.sbc to wav with worker', (done) => {
 		create_test('audio',
 			'universal-audio_1',

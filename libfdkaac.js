@@ -21,7 +21,7 @@ describe('#libfdkaac', () => {
 	// the edit list, so both outputs run past the 441000 samples of the
 	// source (by 344 and 1368 samples).
 	//
-	// The references are the pipeline output, captured as in AGENTS.md step 7c.
+	// The references are the pipeline output, saved as the chain produced it.
 	// Loudness normalisation, DRC and the limiter are switched off in the
 	// filter, so the output does not depend on decoder defaults.
 	it('should decode xHE-AAC testcard_xhe.m4a to wav with worker', (done) => {

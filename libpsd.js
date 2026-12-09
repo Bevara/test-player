@@ -9,7 +9,7 @@ describe('#libpsd', () => {
 	// uncompressed variant decoded to 0 differing bytes out of 196608, and
 	// Pillow - an independent PSD reader - agrees with the same source on both
 	// files. The reference below is the pipeline output for the RLE file,
-	// captured as documented in AGENTS.md step 7c.
+	// saved as the chain produced it.
 	it('should decode testcard_rle.psd to rgb with worker', (done) => {
 		create_pixel_test(
 			'img',

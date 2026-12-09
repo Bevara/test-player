@@ -16,7 +16,7 @@ describe('#libalac', () => {
 	// Where the reference comes from: ALAC is lossless, so the decode was
 	// checked against the audio that was encoded rather than against another
 	// decoder - 0 differing samples out of 882000. The reference below is that
-	// pipeline output, captured as documented in AGENTS.md step 7c.
+	// pipeline output, saved byte for byte as the chain produced it.
 	it('should decode testcard.m4a to wav with worker', (done) => {
 		create_test('audio',
 			'universal-audio_1',

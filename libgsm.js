@@ -8,8 +8,8 @@ describe('#libgsm', () => {
 	//
 	// Where the reference comes from: decoding the same file with ffmpeg, an
 	// independent GSM 06.10 implementation - 0 differing samples out of 80160.
-	// The reference below is the pipeline output, captured as documented in
-	// AGENTS.md step 7c.
+	// The reference below is the pipeline output, saved as the chain
+	// produced it.
 	it('should decode testcard.gsm to wav with worker', (done) => {
 		create_test('audio',
 			'universal-audio_1',

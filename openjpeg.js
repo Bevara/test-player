@@ -47,8 +47,8 @@ describe('#openjpeg', () => {
 	 * Reference: ffmpeg's independent JPEG 2000 decoder, rgb24; OpenJPEG 2.5.4
 	 * native and this pipeline produce the same bytes (sha-256 9d87240604f5d752…).
 	 * The upstream byte.jph (JPH file) and byte_causal.jhc (bare codestream)
-	 * are 20x20 greyscale: j2kdec replicates grey on R, G and B (AGENTS.md
-	 * limit 1). References: ffmpeg rgb24 on the codestream, identical to
+	 * are 20x20 greyscale: j2kdec replicates grey on R, G and B (a grey
+	 * pid has no adaptation path to writegen in this build). References: ffmpeg rgb24 on the codestream, identical to
 	 * OpenJPEG 2.5.4 native on every pixel. */
 	it('should decode HTJ2K Bretagne1_ht.j2k to rgb with worker', (done) => {
 		create_pixel_test('img',
