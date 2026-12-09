@@ -128,4 +128,80 @@ describe('#progressive', () => {
 			done
 		);
 	}).timeout(240000);
+
+	// Several progressive tags at once. They run in the page's own thread, so
+	// each one starts its own instance of the solver from the same factory,
+	// libgpac. The downloader kept its fetch registry on that factory: every
+	// instance looked its fetchers up by a session pointer that only means
+	// something in its own heap - instances that allocate alike get the same
+	// pointers - and the HTTP replies were handed to whichever instance had set
+	// the registry up first. On the Smacker demo page with three clips (2026-12-09,
+	// mm_solver_1.0.8), two loads in three ended with a clip aborting on
+	// "memory access out of bounds" or on "No data received from fetch for
+	// 5000 ms with an idle session", then firing progressivefallback with
+	// "the session ended without a segment". Fixed in downloader_emscripten.c
+	// (registry on Module, the instance) and solver/gpac.c.
+	//
+	// What is checked: no fallback, and each clip ends with one range [0, 2].
+	// whenStreamEnds above patches the prototype for a single element; with
+	// three running together each element is matched to its own MediaSource
+	// through the object URL setupProgressive gives it.
+	it('should stream three Smacker clips at once, each on its own', function (done) {
+		skipWithoutMse(this);
+		const files = ['testcard_smk2.smk', 'testcard_smk4_interlace.smk', 'testcard_smk4_double.smk'];
+		const sources = new Map();
+		const createObjectURL = URL.createObjectURL;
+		URL.createObjectURL = function (obj) {
+			const url = createObjectURL.call(URL, obj);
+			if (obj instanceof MediaSource) sources.set(url, obj);
+			return url;
+		};
+		const els = [];
+		let finished = false;
+		const finish = (err) => {
+			if (finished) return;
+			finished = true;
+			URL.createObjectURL = createObjectURL;
+			els.forEach(el => { if (el.parentNode) el.parentNode.removeChild(el); });
+			done(err);
+		};
+		const timer = setTimeout(() => finish(new Error('the three progressive streams did not all end within 100 s')), 100000);
+
+		const ends = files.map(file => {
+			const el = document.createElement('video', { "is": "universal-video_1" });
+			el.setAttribute("src", TS + "SMK/" + file);
+			el.setAttribute("using", SOLVER);
+			el.setAttribute("with", "libsmacker_1;rgbyuv_1;isobmff_1;libx264_1;libopusenc_1");
+			el.setAttribute("script-directory", "http://localhost:9876/base/build/dist/");
+			el.setAttribute("progressive", "");
+			el.muted = true;
+			els.push(el);
+			return new Promise((resolve, reject) => {
+				el.addEventListener('progressivefallback', (e) => {
+					reject(new Error(file + ': progressive playback fell back to whole-file decode: ' + (e.detail && e.detail.reason)));
+				}, { once: true });
+				const poll = setInterval(() => {
+					if (finished) return clearInterval(poll);
+					const ms = sources.get(el.src);
+					if (ms && ms.readyState === 'ended') {
+						clearInterval(poll);
+						resolve(el);
+					}
+				}, 100);
+			});
+		});
+		els.forEach(el => document.body.appendChild(el));
+
+		Promise.all(ends).then(() => {
+			clearTimeout(timer);
+			for (let i = 0; i < els.length; i++) {
+				const el = els[i];
+				const ranges = bufferedRanges(el);
+				if (el.buffered.length !== 1 || el.buffered.start(0) > 0.1 || Math.abs(el.buffered.end(0) - 2) > 0.1) {
+					return finish(new Error('Regression: ' + files[i] + ' buffered ' + ranges + ', expected one range [0, 2]'));
+				}
+			}
+			finish();
+		}).catch(err => { clearTimeout(timer); finish(err); });
+	}).timeout(110000);
 });
