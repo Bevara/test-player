@@ -60,6 +60,24 @@ describe('#simpleimg', () => {
 		['HDR/testcard.hdr', 'hdr_testcard', 'Radiance HDR, run-length encoded'],
 		['HDR/testcard_flat_bottomup.hdr', 'hdr_testcard_flat_bottomup', 'Radiance HDR, flat, bottom-up'],
 		['HDR/desk.hdr', 'hdr_desk', 'Radiance HDR photograph'],
+
+		// Added with simpleimg 1.0.11, from tools/gen_fits_samples.py: ffmpeg
+		// wrote the 8 and 16-bit greyscale and colour files, the script the
+		// scientific layouts (floats, BSCALE/BZERO, BLANK, NaN). Greyscale is
+		// stretched from its lowest to its highest value, as ffmpeg and DS9
+		// do; check_simpleimg_samples.py finds the 8-bit files identical to
+		// ffmpeg and every other one the rounding of ffmpeg's own 16-bit
+		// output.
+		['FITS/testcard_gray8.fits', 'fits_testcard_gray8', 'FITS 8-bit greyscale'],
+		['FITS/testcard_gray16.fits', 'fits_testcard_gray16', 'FITS 16-bit greyscale'],
+		['FITS/testcard_rgb.fits', 'fits_testcard_rgb', 'FITS 8-bit colour planes'],
+		['FITS/testcard_rgba.fits', 'fits_testcard_rgba', 'FITS 8-bit colour planes with alpha'],
+		['FITS/testcard_rgb16.fits', 'fits_testcard_rgb16', 'FITS 16-bit colour planes'],
+		['FITS/testcard_float32.fits', 'fits_testcard_float32', 'FITS 32-bit float'],
+		['FITS/testcard_float64.fits', 'fits_testcard_float64', 'FITS 64-bit float'],
+		['FITS/testcard_int32_bscale.fits', 'fits_testcard_int32_bscale', 'FITS 32-bit integers with BSCALE and BZERO'],
+		['FITS/testcard_int16_blank.fits', 'fits_testcard_int16_blank', 'FITS 16-bit integers with BLANK'],
+		['FITS/testcard_float32_nan.fits', 'fits_testcard_float32_nan', 'FITS 32-bit float with NaN'],
 	];
 
 	cases.forEach(([signal, ref, label]) => {
