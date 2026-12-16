@@ -1,0 +1,64 @@
+describe('#libdv', () => {
+	// DV, what MiniDV and Digital8 camcorders record: raw .dv files, AVI files
+	// of type 1 (the sound stays inside the frames) and of type 2 (a PCM track
+	// too), QuickTime files. The signals come from
+	// test_signals/tools/gen_dv_samples.sh.
+	//
+	// Structural tests, see create_structural_video_test in test.js. What was
+	// checked against ffmpeg: pictures at 61 to 66 dB in luma, which is the
+	// rounding of two inverse transforms, the 16-bit and 12-bit sound identical
+	// sample for sample, and in the output 440 Hz on the left, 880 Hz on the
+	// right, and the 4:3 or 16:9 shape.
+	const with_dv = "libdv_1;isobmff_1;libx264_1;libopusenc_1";
+
+	it('should decode a raw PAL capture with worker', (done) => {
+		create_structural_video_test(
+			SOLVER,
+			with_dv,
+			TS + "DV/testcard_pal.dv",
+			done,
+			['vide', 'soun']
+		);
+	}).timeout(60000);
+
+	// 32 kHz, 12 bits: the other way a camcorder records its sound
+	it('should decode a raw NTSC capture with 12-bit sound with worker', (done) => {
+		create_structural_video_test(
+			SOLVER,
+			with_dv,
+			TS + "DV/testcard_ntsc_12bit.dv",
+			done,
+			['vide', 'soun']
+		);
+	}).timeout(60000);
+
+	it('should decode a type-1 AVI file with worker', (done) => {
+		create_structural_video_test(
+			SOLVER,
+			"avidmx_1;" + with_dv,
+			TS + "DV/testcard_type1.avi",
+			done,
+			['vide', 'soun']
+		);
+	}).timeout(60000);
+
+	it('should decode a type-2 AVI file with worker', (done) => {
+		create_structural_video_test(
+			SOLVER,
+			"avidmx_1;" + with_dv,
+			TS + "DV/testcard_type2.avi",
+			done,
+			['vide', 'soun']
+		);
+	}).timeout(60000);
+
+	it('should decode a QuickTime file with worker', (done) => {
+		create_structural_video_test(
+			SOLVER,
+			with_dv,
+			TS + "DV/testcard.mov",
+			done,
+			['vide', 'soun']
+		);
+	}).timeout(60000);
+});

@@ -1,0 +1,30 @@
+describe('#simplevid', () => {
+	// The video codecs of the 1990s, in AVI and QuickTime files. The signals
+	// come from test_signals/tools/gen_oldvid_samples.sh.
+	//
+	// Structural tests, see create_structural_video_test in test.js. The codecs
+	// are exact, so the decoder was compared with ffmpeg picture by picture,
+	// with test_signals/tools/check_oldvid_samples.py: all identical, on these
+	// files and on the variants that gen_oldvid_samples.sh makes (1 to 32 bits,
+	// grey, odd sizes).
+	const with_mov = "simplevid_1;rgbyuv_1;isobmff_1;libx264_1";
+	const with_avi = "avidmx_1;" + with_mov;
+
+	function test(name, modules, signal, tracks) {
+		it('should decode ' + name + ' with worker', (done) => {
+			create_structural_video_test(SOLVER, modules, TS + signal, done, tracks);
+		}).timeout(60000);
+	}
+
+	// its sound is 8-bit PCM at 22 kHz, which the Opus encoder has converted
+	test('Cinepak with sound in AVI', with_avi + ";libopusenc_1", "CINEPAK/testcard.avi", ['vide', 'soun']);
+	test('Cinepak in QuickTime', with_mov, "CINEPAK/testcard.mov", ['vide']);
+	test('Microsoft Video 1', with_avi, "MSVIDEO1/testcard.avi", ['vide']);
+	test('Microsoft Video 1 in 256 colours', with_avi, "MSVIDEO1/testcard_8bit.avi", ['vide']);
+	test('Microsoft RLE in 256 colours', with_avi, "MSRLE/testcard.avi", ['vide']);
+	test('Microsoft RLE in 16 colours', with_avi, "MSRLE/testcard_4bit.avi", ['vide']);
+	test('QuickTime Animation', with_mov, "QTRLE/testcard.mov", ['vide']);
+	test('QuickTime Animation in 256 colours', with_mov, "QTRLE/testcard_8bit.mov", ['vide']);
+	test('Apple Video (RPZA)', with_mov, "RPZA/testcard.mov", ['vide']);
+	test('Apple Graphics (SMC)', with_mov, "SMC/testcard.mov", ['vide']);
+});
