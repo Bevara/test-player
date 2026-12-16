@@ -16,4 +16,48 @@ describe('#libx264', () => {
 			['vide', 'soun']
 		);
 	}).timeout(90000);
+
+	// The matrix the player must use, in the mp4's colr box: without it Chrome
+	// on macOS reads 720x576 as BT.709, and DVD, DV and SD broadcast, which are
+	// BT.601, came out with the wrong colours. Checked here in the file, as a
+	// test on the pixels would depend on how the browser guesses.
+	//
+	// Returns [primaries, transfer, matrix, full range] or null without a box.
+	const encodedColour = (modules, signal) => {
+		const el = document.createElement('video', { "is": "universal-video_1" });
+		el.setAttribute("src", TS + signal);
+		el.setAttribute("using", SOLVER);
+		el.setAttribute("with", modules);
+		el.setAttribute("script-directory", "http://localhost:9876/base/build/dist/");
+		el.setAttribute("test", "");
+		document.body.appendChild(el);
+		return el.decodingPromise
+			.then(src => fetch(src))
+			.then(resp => resp.arrayBuffer())
+			.then(buf => {
+				const b = new Uint8Array(buf);
+				const tag = [...'colrnclx'].map(c => c.charCodeAt(0));
+				for (let i = 0; i + 15 <= b.length; i++)
+					if (tag.every((c, k) => b[i + k] === c))
+						return [b[i + 9], b[i + 11], b[i + 13], b[i + 14] >> 7];
+				return null;
+			})
+			.finally(() => el.remove());
+	};
+
+	// 2 is "unspecified", 6 is BT.601
+	it('should say BT.601 for an SD broadcast that does not name its matrix', () =>
+		encodedColour("mpegdmx_1;libmpeg2_1;libmad_1;isobmff_1;libx264_1;libopusenc_1", "TS/testcard_dvb.ts")
+			.then(colour => expect(colour).to.deep.equal([2, 2, 6, 0]))
+	).timeout(60000);
+
+	it('should say BT.601 for what rgbyuv converted', () =>
+		encodedColour("avidmx_1;libjpeg_1;rgbyuv_1;isobmff_1;libx264_1", "MJPEG/testcard.avi")
+			.then(colour => expect(colour).to.deep.equal([2, 2, 6, 0]))
+	).timeout(60000);
+
+	it('should say nothing for a size that does not tell', () =>
+		encodedColour("mpegdmx_1;libmpeg2_1;libmad_1;isobmff_1;libx264_1;libopusenc_1", "PS/testcard_vcd.mpg")
+			.then(colour => expect(colour).to.equal(null))
+	).timeout(60000);
 });
