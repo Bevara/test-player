@@ -27,4 +27,37 @@ describe('#libjxr', () => {
 			"rgb"
 		);
 	}).timeout(60000);
+
+	// testcard.jxr above is 24bppBGR. The same picture, re-encoded losslessly
+	// in two other pixel formats, must give the same reference:
+	// - testcard_rgb.jxr, 24bppRGB (JxrEncApp -c 9): libjxr 1.0.2 swapped red
+	//   and blue on it, by asking jxrlib's converter for RGB with the ".bmp"
+	//   extension, which turns the target into BGR;
+	// - testcard_rgb48.jxr, 48bppRGB (-c 10, each value times 257): 1.0.2
+	//   refused it, and 1.0.3 brings it back to 8 bits with rounding.
+	it('should decode testcard_rgb.jxr (24bppRGB) to the same rgb with worker', (done) => {
+		create_pixel_test(
+			'img',
+			'universal-img_1',
+			"mm_solver_minimal_1.0.1",
+			"libjxr_1",
+			TS + "JXR/testcard_rgb.jxr",
+			TS + "out/libjxr/testcard.png",
+			done,
+			"rgb"
+		);
+	}).timeout(60000);
+
+	it('should decode testcard_rgb48.jxr (48bppRGB) to the same rgb with worker', (done) => {
+		create_pixel_test(
+			'img',
+			'universal-img_1',
+			"mm_solver_minimal_1.0.1",
+			"libjxr_1",
+			TS + "JXR/testcard_rgb48.jxr",
+			TS + "out/libjxr/testcard.png",
+			done,
+			"rgb"
+		);
+	}).timeout(60000);
 });
