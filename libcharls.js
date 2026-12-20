@@ -18,4 +18,21 @@ describe('#libcharls', () => {
 			"rgb"
 		);
 	}).timeout(60000);
+
+	// A grey picture leaves as RGB since 1.0.10, the grey replicated: it used
+	// to leave as 8-bit greyscale, which has no path to writegen, and the file
+	// did not display. The reference is the pipeline's output, identical to
+	// ffmpeg's jpegls decoder.
+	it('should decode tulips_gray_8bit.jls (grey) to rgb with worker', (done) => {
+		create_pixel_test(
+			'img',
+			'universal-img_1',
+			SOLVER,
+			"libcharls_1",
+			TS + "JLS/tulips_gray_8bit.jls",
+			TS + "out/libcharls/tulips_gray_8bit.png",
+			done,
+			"rgb"
+		);
+	}).timeout(60000);
 });
