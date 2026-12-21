@@ -6,7 +6,7 @@ window.TS = 'https://bevara.ddns.net/test-signals/';
  * mm_solver_1.0.1 after the build had moved to 1.0.4, then 1.0.4 after it had
  * moved to 1.0.5, and each time the build went red on 404s for a solver that
  * no longer existed. Bump this with the solver. */
-window.SOLVER = 'mm_solver_1.0.10';
+window.SOLVER = 'mm_solver_1.0.11';
 
 function create_test(tag, extension, using_attribute, with_atribute, test_file, reference_file, done, out, useCache, noWorker) {
   let img;
@@ -255,6 +255,86 @@ function create_structural_video_test(using_attribute, with_atribute, test_file,
       if (el.parentNode) el.parentNode.removeChild(el);
       done(err);
     });
+}
+
+/* For what only the canvas draws (360-degree video, mosaics of tiles): plays the
+ * source and compares the canvas with a reference picture, which is the view
+ * computed from the scene the signal was made of, not a capture. The decoder and
+ * the texture filtering leave a noise, so the measure is a PSNR, in dB, on
+ * pictures reduced to the size of the reference; a wrong face, a wrong direction
+ * or a missing tile falls under 17 dB. The reference is the last picture of the
+ * signal: the canvas is looked at until it matches, and the best value is what
+ * the failure reports.
+ *
+ * The compositor draws with WebGL. Karma's ChromeHeadless starts with
+ * --disable-gpu and offers none: the test is skipped there. */
+function create_canvas_view_test(context, using_attribute, with_attribute, source, reference_file, expectPsnr, done) {
+  const probe = document.createElement('canvas');
+  if (!probe.getContext('webgl2') && !probe.getContext('webgl')) return context.skip();
+
+  const el = document.createElement('canvas', { "is": "universal-canvas_1" });
+  el.setAttribute("data-url", source);
+  el.setAttribute("using", using_attribute);
+  el.setAttribute("with", with_attribute);
+  // the compositor: without it, the canvas shows the decoded pictures as they are,
+  // or the browser plays the file itself
+  el.setAttribute("interactive", "");
+  el.setAttribute("script-directory", "http://localhost:9876/base/build/dist/");
+  // WebGL may empty its buffer once the page has shown it: kept, so that it can be read
+  el.getContext = (type, attributes) =>
+    HTMLCanvasElement.prototype.getContext.call(el, type, { ...attributes, preserveDrawingBuffer: true });
+  document.body.appendChild(el);
+
+  let best = 0, over = false;
+  const end = (err) => {
+    if (over) return;
+    over = true;
+    console.log(`${with_attribute} : ${best.toFixed(1)} dB for ${source}`);
+    if (el.parentNode) el.parentNode.removeChild(el);
+    done(err);
+  };
+  const ref = new Image();
+  ref.crossOrigin = "anonymous";
+  ref.onerror = () => end(new Error(`no reference at ${reference_file}`));
+  ref.onload = () => {
+    const c = document.createElement('canvas');
+    const g = c.getContext('2d', { willReadFrequently: true });
+    /* The canvas takes the shape of the coded picture, whatever it holds; the
+     * vertical field of view is fixed, so what two shapes have in common is
+     * their middle. */
+    const pixels = (picture, w, h, aspect) => {
+      const cw = Math.min(w, h * aspect), ch = Math.min(h, w / aspect);
+      if (cw < w - 1 && ch < h - 1) throw new Error('unexpected crop');
+      g.imageSmoothingQuality = "high";
+      // opaque first: a canvas that has drawn nothing is transparent, and would let
+      // the reference drawn just before show through
+      g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(picture, (w - cw) / 2, (h - ch) / 2, cw, ch, 0, 0, c.width, c.height);
+      return g.getImageData(0, 0, c.width, c.height).data;
+    };
+    let shape = 0, expected = null;
+    const start = performance.now();
+    const look = () => {
+      if (over) return;
+      const aspect = Math.min(ref.naturalWidth / ref.naturalHeight, el.width / el.height);
+      if (aspect !== shape) {
+        shape = aspect;
+        c.height = ref.naturalHeight;
+        c.width = Math.round(c.height * aspect);
+        expected = pixels(ref, ref.naturalWidth, ref.naturalHeight, aspect);
+      }
+      const got = pixels(el, el.width, el.height, aspect);
+      let sum = 0;
+      for (let i = 0; i < got.length; i++) sum += (got[i] - expected[i]) ** 2;
+      best = Math.max(best, 10 * Math.log10(255 * 255 * got.length * 0.75 / Math.max(sum, 1)));
+      if (best >= expectPsnr) return end();
+      if (performance.now() - start > 40000)
+        return end(new Error(`the canvas never matched the view: ${best.toFixed(1)} dB at best, ${expectPsnr} expected`));
+      requestAnimationFrame(look);
+    };
+    look();
+  };
+  ref.src = reference_file;
 }
 
 /* For image ("out=rgb") tests: the PNG this filter chain's raw-RGB output
