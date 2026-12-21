@@ -17,7 +17,8 @@ describe('#libdavs2', () => {
 			"libdavs2_1;isobmff_1;libx264_1",
 			TS + "AVS2/testcard.avs2",
 			done,
-			['vide']
+			['vide'],
+			50
 		);
 	}).timeout(120000);
 });

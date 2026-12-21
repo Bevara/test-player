@@ -10,21 +10,21 @@ describe('#simplevid', () => {
 	const with_mov = "simplevid_1;rgbyuv_1;isobmff_1;libx264_1";
 	const with_avi = "avidmx_1;" + with_mov;
 
-	function test(name, modules, signal, tracks) {
+	function test(name, modules, signal, tracks, pictures) {
 		it('should decode ' + name + ' with worker', (done) => {
-			create_structural_video_test(SOLVER, modules, TS + signal, done, tracks);
+			create_structural_video_test(SOLVER, modules, TS + signal, done, tracks, pictures);
 		}).timeout(60000);
 	}
 
 	// its sound is 8-bit PCM at 22 kHz, which the Opus encoder has converted
-	test('Cinepak with sound in AVI', with_avi + ";libopusenc_1", "CINEPAK/testcard.avi", ['vide', 'soun']);
-	test('Cinepak in QuickTime', with_mov, "CINEPAK/testcard.mov", ['vide']);
-	test('Microsoft Video 1', with_avi, "MSVIDEO1/testcard.avi", ['vide']);
-	test('Microsoft Video 1 in 256 colours', with_avi, "MSVIDEO1/testcard_8bit.avi", ['vide']);
-	test('Microsoft RLE in 256 colours', with_avi, "MSRLE/testcard.avi", ['vide']);
-	test('Microsoft RLE in 16 colours', with_avi, "MSRLE/testcard_4bit.avi", ['vide']);
-	test('QuickTime Animation', with_mov, "QTRLE/testcard.mov", ['vide']);
-	test('QuickTime Animation in 256 colours', with_mov, "QTRLE/testcard_8bit.mov", ['vide']);
-	test('Apple Video (RPZA)', with_mov, "RPZA/testcard.mov", ['vide']);
-	test('Apple Graphics (SMC)', with_mov, "SMC/testcard.mov", ['vide']);
+	test('Cinepak with sound in AVI', with_avi + ";libopusenc_1", "CINEPAK/testcard.avi", ['vide', 'soun'], 24);
+	test('Cinepak in QuickTime', with_mov, "CINEPAK/testcard.mov", ['vide'], 24);
+	test('Microsoft Video 1', with_avi, "MSVIDEO1/testcard.avi", ['vide'], 24);
+	test('Microsoft Video 1 in 256 colours', with_avi, "MSVIDEO1/testcard_8bit.avi", ['vide'], 24);
+	test('Microsoft RLE in 256 colours', with_avi, "MSRLE/testcard.avi", ['vide'], 24);
+	test('Microsoft RLE in 16 colours', with_avi, "MSRLE/testcard_4bit.avi", ['vide'], 24);
+	test('QuickTime Animation', with_mov, "QTRLE/testcard.mov", ['vide'], 24);
+	test('QuickTime Animation in 256 colours', with_mov, "QTRLE/testcard_8bit.mov", ['vide'], 24);
+	test('Apple Video (RPZA)', with_mov, "RPZA/testcard.mov", ['vide'], 24);
+	test('Apple Graphics (SMC)', with_mov, "SMC/testcard.mov", ['vide'], 24);
 });

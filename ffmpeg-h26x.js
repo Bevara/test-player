@@ -27,7 +27,8 @@ describe('#ffmpeg-h26x', () => {
 			"avidmx_1;ffmpeg-h26x_1;isobmff_1;libx264_1",
 			TS + "H261/testcard.avi",
 			done,
-			['vide']
+			['vide'],
+			50
 		);
 	}).timeout(120000);
 
@@ -37,7 +38,8 @@ describe('#ffmpeg-h26x', () => {
 			"avidmx_1;ffmpeg-h26x_1;isobmff_1;libx264_1",
 			TS + "H263/testcard.avi",
 			done,
-			['vide']
+			['vide'],
+			50
 		);
 	}).timeout(120000);
 });

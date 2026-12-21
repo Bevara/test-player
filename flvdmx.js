@@ -32,7 +32,8 @@ describe('#flvdmx', () => {
 			"flvdmx_1;ffmpeg-h26x_1;isobmff_1;libx264_1",
 			TS + "FLV/sample_640x360.flv",
 			done,
-			['vide']
+			['vide'],
+			400
 		);
 	}).timeout(180000);
 
@@ -42,7 +43,8 @@ describe('#flvdmx', () => {
 			"flvdmx_1;ffmpeg-h26x_1;libmad_1;isobmff_1;libx264_1",
 			TS + "FLV/sample_960x400_ocean_with_audio.flv",
 			done,
-			['vide', 'soun']
+			['vide', 'soun'],
+			1116
 		);
 	}).timeout(240000);
 
@@ -52,7 +54,8 @@ describe('#flvdmx', () => {
 			"flvdmx_1;h264bsd_1;isobmff_1;libx264_1",
 			TS + "FLV/testcard_avc_aac.flv",
 			done,
-			['vide', 'soun']
+			['vide', 'soun'],
+			100
 		);
 	}).timeout(120000);
 });

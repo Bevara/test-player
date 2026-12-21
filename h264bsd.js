@@ -35,7 +35,8 @@ describe('#h264bsd', () => {
 			"isobmff_1;h264bsd_1;libx264_1",
 			TS + "H264/testcard.mp4",
 			done,
-			['vide']
+			['vide'],
+			50
 		);
 	}).timeout(120000);
 });

@@ -20,7 +20,8 @@ describe('#libmpeg2', () => {
 			"libmpeg2_1;isobmff_1;libx264_1",
 			TS + "mpeg1/centaur_1.mpg",
 			done,
-			['vide']
+			['vide'],
+			419
 		);
 	}).timeout(60000);
 
@@ -39,7 +40,8 @@ describe('#libmpeg2', () => {
 			"libmpeg2_1;isobmff_1;libx264_1",
 			TS + "H262/testcard.m2v",
 			done,
-			['vide']
+			['vide'],
+			50
 		);
 	}).timeout(60000);
 });

@@ -48,7 +48,8 @@ describe('#edge264', () => {
 			"isobmff_1;edge264_1;libx264_1",
 			TS + "H264/testcard_high.mp4",
 			done,
-			['vide']
+			['vide'],
+			50
 		);
 	}).timeout(120000);
 });

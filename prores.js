@@ -12,13 +12,13 @@ describe('#prores', () => {
 	//  - nor from those of Apple's decoder, but for a few rows explained there.
 	const modules = "prores_1;isobmff_1;libx264_1";
 
-	function test(name, with_modules, signal, tracks) {
+	function test(name, with_modules, signal, tracks, pictures) {
 		it('should decode ' + name + ' with worker', (done) => {
-			create_structural_video_test(SOLVER, with_modules, TS + "PRORES/" + signal, done, tracks);
+			create_structural_video_test(SOLVER, with_modules, TS + "PRORES/" + signal, done, tracks, pictures);
 		}).timeout(60000);
 	}
 
-	test('ProRes 422 with PCM sound', modules + ";libopusenc_1", "testcard_422.mov", ['vide', 'soun']);
-	test('ProRes 422 Proxy, interlaced', modules, "testcard_proxy.mov", ['vide']);
-	test('ProRes 4444 with an alpha channel', modules, "testcard_4444.mov", ['vide']);
+	test('ProRes 422 with PCM sound', modules + ";libopusenc_1", "testcard_422.mov", ['vide', 'soun'], 25);
+	test('ProRes 422 Proxy, interlaced', modules, "testcard_proxy.mov", ['vide'], 50);
+	test('ProRes 4444 with an alpha channel', modules, "testcard_4444.mov", ['vide'], 12);
 });

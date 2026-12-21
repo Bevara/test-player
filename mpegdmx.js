@@ -20,7 +20,8 @@ describe('#mpegdmx', () => {
 			with_video + ";libfaad_1",
 			TS + "TS/testcard_hls.ts",
 			done,
-			['vide', 'soun']
+			['vide', 'soun'],
+			100
 		);
 	}).timeout(60000);
 
@@ -30,7 +31,8 @@ describe('#mpegdmx', () => {
 			with_video + ";libmpeg2_1;libmad_1;libopusenc_1",
 			TS + "TS/testcard_dvb.ts",
 			done,
-			['vide', 'soun']
+			['vide', 'soun'],
+			100
 		);
 	}).timeout(60000);
 
@@ -40,7 +42,8 @@ describe('#mpegdmx', () => {
 			with_video + ";libde265_1;libfaad_1",
 			TS + "TS/testcard_hevc.ts",
 			done,
-			['vide', 'soun']
+			['vide', 'soun'],
+			100
 		);
 	}).timeout(60000);
 
@@ -51,7 +54,8 @@ describe('#mpegdmx', () => {
 			with_video + ";liba52_1;libopusenc_1",
 			TS + "TS/testcard_avchd.m2ts",
 			done,
-			['vide', 'soun']
+			['vide', 'soun'],
+			100
 		);
 	}).timeout(60000);
 
@@ -63,7 +67,8 @@ describe('#mpegdmx', () => {
 			with_video + ";libmpeg2_1;liba52_1;libopusenc_1",
 			TS + "PS/testcard.vob",
 			done,
-			['vide', 'soun']
+			['vide', 'soun'],
+			100
 		);
 	}).timeout(60000);
 
@@ -74,7 +79,8 @@ describe('#mpegdmx', () => {
 			with_video + ";libmpeg2_1;libmad_1;libopusenc_1",
 			TS + "PS/testcard_vcd.mpg",
 			done,
-			['vide', 'soun']
+			['vide', 'soun'],
+			100
 		);
 	}).timeout(60000);
 });

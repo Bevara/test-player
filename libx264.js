@@ -13,7 +13,8 @@ describe('#libx264', () => {
 			"ogg_1;vorbis_1;theora_1;isobmff_1;libx264_1",
 			TS + "ogv/Big_Buck_Bunny_Trailer_400p.ogv",
 			done,
-			['vide', 'soun']
+			['vide', 'soun'],
+			813
 		);
 	}).timeout(90000);
 

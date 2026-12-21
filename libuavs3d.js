@@ -12,14 +12,15 @@ describe('#libuavs3d', () => {
 	// only 10 frames come out. That is the file, not the filter - uavs3d's own
 	// uavs3dec, built natively from the same sources, decodes exactly the same
 	// 10 frames and then stops with "Failed: -6". The structural test below
-	// therefore checks what it can: that a video track reaches the output mp4.
+	// therefore expects those 10 pictures.
 	it('should decode SFTI_640x360.avs3 with worker', (done) => {
 		create_structural_video_test(
 			SOLVER,
 			"libuavs3d_1;isobmff_1;libx264_1",
 			TS + "AVS3/SFTI_640x360.avs3",
 			done,
-			['vide']
+			['vide'],
+			10
 		);
 	}).timeout(120000);
 });

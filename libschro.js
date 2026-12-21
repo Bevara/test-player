@@ -32,7 +32,8 @@ describe('#libschro', () => {
 			"libschro_1;isobmff_1;libx264_1",
 			TS + "DIRAC/testcard.drc",
 			done,
-			['vide']
+			['vide'],
+			50
 		);
 	}).timeout(120000);
 });

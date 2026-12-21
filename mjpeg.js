@@ -36,7 +36,8 @@ describe('#mjpeg', () => {
 			"avidmx_1;libjpeg_1;rgbyuv_1;isobmff_1;libx264_1",
 			TS + "MJPEG/testcard.avi",
 			done,
-			['vide']
+			['vide'],
+			50
 		);
 	}).timeout(120000);
 });

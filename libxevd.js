@@ -21,7 +21,8 @@ describe('#libxevd', () => {
 			"libxevd_1;isobmff_1;libx264_1",
 			TS + "EVC/testcard.evc",
 			done,
-			['vide']
+			['vide'],
+			50
 		);
 	}).timeout(120000);
 });

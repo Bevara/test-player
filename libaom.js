@@ -13,7 +13,8 @@ describe('#libaom', () => {
 			"libaom_1;webmdmx_1;isobmff_1;libx264_1",
 			TS + "AV1/CityHall_640x360.webm",
 			done,
-			['vide']
+			['vide'],
+			600
 		);
 	}).timeout(120000);
 });

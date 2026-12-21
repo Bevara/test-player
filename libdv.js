@@ -17,7 +17,8 @@ describe('#libdv', () => {
 			with_dv,
 			TS + "DV/testcard_pal.dv",
 			done,
-			['vide', 'soun']
+			['vide', 'soun'],
+			50
 		);
 	}).timeout(60000);
 
@@ -28,7 +29,8 @@ describe('#libdv', () => {
 			with_dv,
 			TS + "DV/testcard_ntsc_12bit.dv",
 			done,
-			['vide', 'soun']
+			['vide', 'soun'],
+			59
 		);
 	}).timeout(60000);
 
@@ -38,7 +40,8 @@ describe('#libdv', () => {
 			"avidmx_1;" + with_dv,
 			TS + "DV/testcard_type1.avi",
 			done,
-			['vide', 'soun']
+			['vide', 'soun'],
+			50
 		);
 	}).timeout(60000);
 
@@ -48,7 +51,8 @@ describe('#libdv', () => {
 			"avidmx_1;" + with_dv,
 			TS + "DV/testcard_type2.avi",
 			done,
-			['vide', 'soun']
+			['vide', 'soun'],
+			50
 		);
 	}).timeout(60000);
 
@@ -58,7 +62,8 @@ describe('#libdv', () => {
 			with_dv,
 			TS + "DV/testcard.mov",
 			done,
-			['vide', 'soun']
+			['vide', 'soun'],
+			60
 		);
 	}).timeout(60000);
 });

@@ -75,7 +75,8 @@ describe('#bvr', () => {
 			null,
 			TS + "BVR/testcard_avc_aac_flv_full.bvr",
 			done,
-			['vide', 'soun']
+			['vide', 'soun'],
+			100
 		);
 	}).timeout(60000);
 

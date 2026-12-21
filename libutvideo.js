@@ -29,7 +29,8 @@ describe('#libutvideo', () => {
 			"avidmx_1;libutvideo_1;isobmff_1;libx264_1",
 			TS + "UTVIDEO/testcard.avi",
 			done,
-			['vide']
+			['vide'],
+			50
 		);
 	}).timeout(120000);
 });

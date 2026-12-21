@@ -21,7 +21,8 @@ describe('#ffmpeg-ffv1', () => {
 			"avidmx_1;ffmpeg-ffv1_1;isobmff_1;libx264_1",
 			TS + "FFV1/testcard.avi",
 			done,
-			['vide']
+			['vide'],
+			50
 		);
 	}).timeout(120000);
 });
