@@ -322,7 +322,9 @@ describe('#metadata', () => {
 
 	it('a file that does not open', async () => {
 		const e = await refusal(image('DICOM/README_no_such_file.dcm', MIN, DICOM).metadata());
-		expect(e.message).to.contain('cannot open or decode');
+		/* the second when the server sends its 404 without CORS headers: the
+		 * tag then stops at its HEAD request, and no session runs */
+		expect(e.message).to.match(/cannot (open or decode|fetch)/);
 	}).timeout(20000);
 
 	it('an element removed while it waits', async () => {
