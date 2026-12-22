@@ -74,7 +74,7 @@ describe('#libvgmstream', () => {
 		it('should decode ' + label + ' to wav with worker', (done) => {
 			create_test('audio',
 				'universal-audio_1',
-				"mm_solver_minimal_1.0.1",
+				SOLVER_MINIMAL,
 				"libvgmstream_1",
 				TS + "VGM/" + signal,
 				TS + "out/libvgmstream/" + ref + ".wav",

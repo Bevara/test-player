@@ -24,7 +24,7 @@ describe('#libilbc', () => {
 	it('should decode testcard.lbc to wav with worker', (done) => {
 		create_test('audio',
 			'universal-audio_1',
-			"mm_solver_minimal_1.0.1",
+			SOLVER_MINIMAL,
 			"libilbc_1",
 			TS + "ILBC/testcard.lbc",
 			TS + "out/libilbc/testcard.wav",

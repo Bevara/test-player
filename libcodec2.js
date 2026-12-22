@@ -18,7 +18,7 @@ describe('#libcodec2', () => {
 	it('should decode testcard.c2 to wav with worker', (done) => {
 		create_test('audio',
 			'universal-audio_1',
-			"mm_solver_minimal_1.0.1",
+			SOLVER_MINIMAL,
 			"libcodec2_1",
 			TS + "C2/testcard.c2",
 			TS + "out/libcodec2/testcard.wav",

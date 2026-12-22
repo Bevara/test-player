@@ -17,7 +17,7 @@ describe('#libtta', () => {
 	it('should decode testcard.tta to wav with worker', (done) => {
 		create_test('audio',
 			'universal-audio_1',
-			"mm_solver_minimal_1.0.1",
+			SOLVER_MINIMAL,
 			"libtta_1",
 			TS + "TTA/testcard.tta",
 			TS + "out/libtta/testcard.wav",

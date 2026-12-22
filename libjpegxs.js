@@ -39,7 +39,7 @@ describe('#libjpegxs', () => {
 	it('should decode the lossless JPEG XS still back to Freedom.png with worker', (done) => {
 		create_pixel_test('img',
 			'universal-img_1',
-			"mm_solver_minimal_1.0.1",
+			SOLVER_MINIMAL,
 			"libjpegxs_1",
 			TS + "JXS/Freedom_rct_lossless.jxs",
 			TS + "Freedom.png",
@@ -51,7 +51,7 @@ describe('#libjpegxs', () => {
 	it('should decode a YUV 4:2:2 10-bit JPEG XS still to rgb with worker', (done) => {
 		create_pixel_test('img',
 			'universal-img_1',
-			"mm_solver_minimal_1.0.1",
+			SOLVER_MINIMAL,
 			"libjpegxs_1",
 			TS + "JXS/Freedom_422_10bit.jxs",
 			TS + "out/libjpegxs/Freedom_422_10bit.png",

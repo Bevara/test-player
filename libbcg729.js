@@ -37,7 +37,7 @@ describe('#libbcg729', () => {
 		it('should decode G.729 ' + name + '.' + ext + ' to wav with worker', (done) => {
 			create_test('audio',
 				'universal-audio_1',
-				"mm_solver_minimal_1.0.1",
+				SOLVER_MINIMAL,
 				"libbcg729_1",
 				TS + "G729/" + name + "." + ext,
 				TS + "out/libbcg729/" + name + ".wav",

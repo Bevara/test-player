@@ -20,7 +20,7 @@ describe('#libisac', () => {
 	it('should decode testcard.isac to wav with worker', (done) => {
 		create_test('audio',
 			'universal-audio_1',
-			"mm_solver_minimal_1.0.1",
+			SOLVER_MINIMAL,
 			"libisac_1",
 			TS + "ISAC/testcard.isac",
 			TS + "out/libisac/testcard.wav",

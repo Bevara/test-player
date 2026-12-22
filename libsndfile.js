@@ -50,7 +50,7 @@ describe('#libsndfile', () => {
 		it('should decode ' + label + ' to wav with worker', (done) => {
 			create_test('audio',
 				'universal-audio_1',
-				"mm_solver_minimal_1.0.1",
+				SOLVER_MINIMAL,
 				"libsndfile_1",
 				TS + signal,
 				TS + "out/libsndfile/testcard_" + name + ".wav",

@@ -6,7 +6,7 @@ describe('#libicns', () => {
 		create_pixel_test(
 			'img',
 			'universal-img_1',
-			"mm_solver_minimal_1.0.1",
+			SOLVER_MINIMAL,
 			"libicns_1",
 			TS + "ICNS/test1.icns",
 			TS + "out/libicns/test1.png",

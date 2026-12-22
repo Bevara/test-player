@@ -8,6 +8,12 @@ window.TS = 'https://bevara.ddns.net/test-signals/';
  * no longer existed. Bump this with the solver. */
 window.SOLVER = 'mm_solver_1.0.11';
 
+/* The same for the minimal solver (solver_minimal/CMakeLists.txt VERSION). The
+ * tests pinned mm_solver_minimal_1.0.1 until 2026-12-22: 263 of them went red
+ * on Jenkins from build #184 on, when the build moved to 1.0.2, while they kept
+ * passing on a laptop whose build/dist still held the old file. */
+window.SOLVER_MINIMAL = 'mm_solver_minimal_1.0.4';
+
 function create_test(tag, extension, using_attribute, with_atribute, test_file, reference_file, done, out, useCache, noWorker) {
   let img;
   new Promise(function (resolve, reject) {

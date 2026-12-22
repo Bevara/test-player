@@ -40,7 +40,7 @@ describe('#libbasis', () => {
 			create_pixel_test(
 				'img',
 				'universal-img_1',
-				"mm_solver_minimal_1.0.1",
+				SOLVER_MINIMAL,
 				"libbasis_1",
 				TS + "KTX2/" + signal,
 				TS + "out/libbasis/" + ref + ".png",

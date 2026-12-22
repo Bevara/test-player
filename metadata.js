@@ -133,7 +133,7 @@ const RAW_FILES = [
 ];
 
 describe('#metadata', () => {
-	const MIN = 'mm_solver_minimal_1.0.4';
+	const MIN = SOLVER_MINIMAL;
 	const DIST = 'http://localhost:9876/base/build/dist/';
 	const DICOM = 'dicom_1;greywin_1';
 	const elements = [];
@@ -311,9 +311,11 @@ describe('#metadata', () => {
 		expect((await el.metadata({ decode: false })).exif.LensModel).to.equal('Imaginar 35mm F1.4');
 	}).timeout(20000);
 
+	/* The build only produces the current solvers: these come from the registry,
+	 * which keeps every published version. */
 	for (const solver of ['mm_solver_minimal_1.0.1', 'mm_solver_minimal_1.0.3', 'mm_solver_1.0.10']) {
 		it('a solver older than metadata(): ' + solver, async () => {
-			const el = image('DICOM/meta_utf8.dcm', solver, DICOM);
+			const el = image('DICOM/meta_utf8.dcm', solver, DICOM, { registry: 'https://registry.bevara.ddns.net' });
 			expect(await el.metadata()).to.deep.equal({ available: false, reason: 'solver' });
 			expect(await el.decodingPromise).to.contain('blob:');
 			expect(await el.metadata({ decode: false })).to.deep.equal({ available: false, reason: 'solver' });

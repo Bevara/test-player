@@ -44,7 +44,7 @@ describe('#libexr', () => {
 				create_pixel_test(
 					'img',
 					'universal-img_1',
-					"mm_solver_minimal_1.0.1",
+					SOLVER_MINIMAL,
 					"libexr_1",
 					TS + dir + name + ".exr",
 					TS + "out/libexr/" + name + ".png",
