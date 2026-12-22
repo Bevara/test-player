@@ -20,7 +20,7 @@ describe('#rfpcm', () => {
 			}).timeout(30000);
 	};
 
-	for (const [name, solver] of [['the minimal solver', "mm_solver_minimal_1.0.1"], ['the full solver', SOLVER]]) {
+	for (const [name, solver] of [['the minimal solver', SOLVER_MINIMAL], ['the full solver', SOLVER]]) {
 		const G711 = "rfpcm_1;libg711_1";
 		// written by writegen, which is what comes out here too: the file is its own reference
 		decode('16-bit PCM on ' + name, solver, "rfpcm_1", "out/libg711/testcard_alaw.wav", "out/libg711/testcard_alaw.wav");

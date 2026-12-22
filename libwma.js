@@ -38,7 +38,7 @@ describe('#libwma', () => {
 		it('should decode ' + label + ' to wav with worker', (done) => {
 			create_test('audio',
 				'universal-audio_1',
-				"mm_solver_minimal_1.0.1",
+				SOLVER_MINIMAL,
 				"libwma_1",
 				TS + "WMA/" + name + ".wma",
 				TS + "out/libwma/" + name + ".wav",

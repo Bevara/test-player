@@ -19,7 +19,7 @@ describe('#libjxr', () => {
 		create_pixel_test(
 			'img',
 			'universal-img_1',
-			"mm_solver_minimal_1.0.1",
+			SOLVER_MINIMAL,
 			"libjxr_1",
 			TS + "JXR/testcard.jxr",
 			TS + "out/libjxr/testcard.png",
@@ -39,7 +39,7 @@ describe('#libjxr', () => {
 		create_pixel_test(
 			'img',
 			'universal-img_1',
-			"mm_solver_minimal_1.0.1",
+			SOLVER_MINIMAL,
 			"libjxr_1",
 			TS + "JXR/testcard_rgb.jxr",
 			TS + "out/libjxr/testcard.png",
@@ -52,7 +52,7 @@ describe('#libjxr', () => {
 		create_pixel_test(
 			'img',
 			'universal-img_1',
-			"mm_solver_minimal_1.0.1",
+			SOLVER_MINIMAL,
 			"libjxr_1",
 			TS + "JXR/testcard_rgb48.jxr",
 			TS + "out/libjxr/testcard.png",

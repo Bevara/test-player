@@ -36,7 +36,7 @@ describe('#libdsd', () => {
 		it('should decode ' + label + ' to wav with worker', (done) => {
 			create_test('audio',
 				'universal-audio_1',
-				"mm_solver_minimal_1.0.1",
+				SOLVER_MINIMAL,
 				"libdsd_1",
 				TS + "DSD/" + name + "." + ext,
 				TS + "out/libdsd/" + name + "_" + ext + ".wav",

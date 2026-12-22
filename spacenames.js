@@ -19,7 +19,7 @@ describe('#spacenames', () => {
 			create_pixel_test(
 				'img',
 				'universal-img_1',
-				"mm_solver_minimal_1.0.1",
+				SOLVER_MINIMAL,
 				"libgif_1",
 				TS + "GIF/testcard" + space + "256colors.gif",
 				TS + "out/libgif/testcard_256colors.png",
@@ -31,7 +31,7 @@ describe('#spacenames', () => {
 		it('should decode an audio file whose name has ' + label + ' with worker', (done) => {
 			create_test('audio',
 				'universal-audio_1',
-				"mm_solver_minimal_1.0.1",
+				SOLVER_MINIMAL,
 				"libwavpack_1",
 				TS + "WV/ff" + space + "16b" + space + "2c" + space + "44100hz.wv",
 				TS + "out/libwavpack/ff-16b-2c-44100hz.wav",

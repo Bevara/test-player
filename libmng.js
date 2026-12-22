@@ -9,7 +9,7 @@ describe('#libmng', () => {
 		create_pixel_test(
 			'img',
 			'universal-img_1',
-			"mm_solver_minimal_1.0.1",
+			SOLVER_MINIMAL,
 			"libmng_1",
 			TS + "MNG/testcard_vlc.mng",
 			TS + "out/libmng/testcard_vlc.png",
@@ -28,7 +28,7 @@ describe('#libmng', () => {
 		create_pixel_test(
 			'img',
 			'universal-img_1',
-			"mm_solver_minimal_1.0.1",
+			SOLVER_MINIMAL,
 			"libmng_1",
 			TS + "MNG/testcard.jng",
 			TS + "out/libmng/testcard_jng.png",

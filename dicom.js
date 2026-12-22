@@ -25,7 +25,7 @@ describe('#dicom', () => {
 	//   Pillow's decoding (OpenJPEG) windowed in numpy, and HTJ2K identical
 	//   to Pillow's decoding of the codestream.
 	// JPEG-LS goes through libcharls_1, which needs the full solver.
-	const MIN = "mm_solver_minimal_1.0.1";
+	const MIN = SOLVER_MINIMAL;
 	const cases = [
 		['ct_signed_implicit', 'dicom_1;greywin_1', MIN, 'implicit VR, 16 bits signed, window 500/1500'],
 		['ct_12bit_explicit', 'dicom_1;greywin_1', MIN, 'explicit VR, 12 bits, rescale -1024'],

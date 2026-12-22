@@ -3,7 +3,7 @@ describe('#openjpeg', () => {
 	it('should decode Bretagne1.j2k to rgb with worker', (done) => {
 		create_pixel_test('img',
 			'universal-img_1',
-			"mm_solver_minimal_1.0.1",
+			SOLVER_MINIMAL,
 			"openjpeg_1",
 			TS + "j2k/Bretagne1.j2k",
 			TS + "out/openjpeg/Bretagne1.png",
@@ -15,7 +15,7 @@ describe('#openjpeg', () => {
 	// it('should decode Bretagne1.j2k to rgb without worker', (done) => {
 	// 	create_test('img',
 	// 		'universal-img_1',
-	// 		"mm_solver_minimal_1.0.1",
+	// 		SOLVER_MINIMAL,
 	// 		"openjpeg_1",
 	// 		TS + "j2k/Bretagne1.j2k",
 	// 		TS + "out/openjpeg/Bretagne1.png",
@@ -29,7 +29,7 @@ describe('#openjpeg', () => {
 	it('should decode Bretagne1.j2k to png with worker', (done) => {
 		create_test('img',
 			'universal-img_1',
-			"mm_solver_minimal_1.0.1",
+			SOLVER_MINIMAL,
 			"openjpeg_1;libpng_1",
 			TS + "j2k/Bretagne1.j2k",
 			TS + "out/openjpeg/bretagne1_libpng.png",
@@ -53,7 +53,7 @@ describe('#openjpeg', () => {
 	it('should decode HTJ2K Bretagne1_ht.j2k to rgb with worker', (done) => {
 		create_pixel_test('img',
 			'universal-img_1',
-			"mm_solver_minimal_1.0.1",
+			SOLVER_MINIMAL,
 			"openjpeg_1",
 			TS + "HTJ2K/Bretagne1_ht.j2k",
 			TS + "out/openjpeg/Bretagne1_ht.png",
@@ -65,7 +65,7 @@ describe('#openjpeg', () => {
 	it('should decode HTJ2K Bretagne1_ht.jph to rgb with worker', (done) => {
 		create_pixel_test('img',
 			'universal-img_1',
-			"mm_solver_minimal_1.0.1",
+			SOLVER_MINIMAL,
 			"openjpeg_1",
 			TS + "HTJ2K/Bretagne1_ht.jph",
 			TS + "out/openjpeg/Bretagne1_ht.png",
@@ -77,7 +77,7 @@ describe('#openjpeg', () => {
 	it('should decode greyscale HTJ2K byte.jph to rgb with worker', (done) => {
 		create_pixel_test('img',
 			'universal-img_1',
-			"mm_solver_minimal_1.0.1",
+			SOLVER_MINIMAL,
 			"openjpeg_1",
 			TS + "HTJ2K/byte.jph",
 			TS + "out/openjpeg/byte.png",
@@ -89,7 +89,7 @@ describe('#openjpeg', () => {
 	it('should decode greyscale HTJ2K byte_causal.jhc to rgb with worker', (done) => {
 		create_pixel_test('img',
 			'universal-img_1',
-			"mm_solver_minimal_1.0.1",
+			SOLVER_MINIMAL,
 			"openjpeg_1",
 			TS + "HTJ2K/byte_causal.jhc",
 			TS + "out/openjpeg/byte_causal.png",
@@ -101,7 +101,7 @@ describe('#openjpeg', () => {
 	it('should decode Cevennes2.jp2 to rgb with worker', (done) => {
 		create_pixel_test('img',
 			'universal-img_1',
-			"mm_solver_minimal_1.0.1",
+			SOLVER_MINIMAL,
 			"openjpeg_1",
 			TS + "j2k/Cevennes2.jp2",
 			TS + "out/openjpeg/Cevennes2.png",

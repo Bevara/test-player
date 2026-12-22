@@ -30,7 +30,7 @@ describe('#libcdr', () => {
 			create_pixel_test(
 				'img',
 				'universal-img_1',
-				"mm_solver_minimal_1.0.1",
+				SOLVER_MINIMAL,
 				"libcdr_1",
 				TS + "CDR/" + name,
 				TS + "out/libcdr/" + name.replace(/\.\w+$/, "") + ".png",

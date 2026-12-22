@@ -6,7 +6,7 @@ describe('#libgif', () => {
 		create_pixel_test(
 			'img',
 			'universal-img_1',
-			"mm_solver_minimal_1.0.1",
+			SOLVER_MINIMAL,
 			"libgif_1",
 			TS + "GIF/testcard_256colors.gif",
 			TS + "out/libgif/testcard_256colors.png",

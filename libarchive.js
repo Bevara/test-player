@@ -26,7 +26,7 @@ describe('#libarchive', () => {
 			create_pixel_test(
 				'img',
 				'universal-img_1',
-				"mm_solver_minimal_1.0.1",
+				SOLVER_MINIMAL,
 				"libarchive_1;" + decoder,
 				TS + signal,
 				TS + "out/libarchive/" + signal.split("/")[1].replace(".", "-") + ".png",

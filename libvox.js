@@ -27,7 +27,7 @@ describe('#libvox', () => {
 	it('should decode testcard.vox to wav with worker', (done) => {
 		create_test('audio',
 			'universal-audio_1',
-			"mm_solver_minimal_1.0.1",
+			SOLVER_MINIMAL,
 			"libvox_1",
 			TS + "VOX/testcard.vox",
 			TS + "out/libvox/testcard.wav",

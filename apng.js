@@ -38,7 +38,7 @@ describe('#apng', () => {
 		create_pixel_test(
 			'img',
 			'universal-img_1',
-			"mm_solver_minimal_1.0.1",
+			SOLVER_MINIMAL,
 			"apng_1",
 			TS + "APNG/testcard.apng",
 			TS + "out/apng/testcard.png",
@@ -51,7 +51,7 @@ describe('#apng', () => {
 		create_pixel_test(
 			'img',
 			'universal-img_1',
-			"mm_solver_minimal_1.0.1",
+			SOLVER_MINIMAL,
 			"apng_1",
 			TS + "APNG/testcard_ops.apng",
 			TS + "out/apng/testcard_ops.png",
