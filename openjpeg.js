@@ -109,4 +109,29 @@ describe('#openjpeg', () => {
 			"rgb"
 		);
 	}).timeout(30000);
+
+	/* More than 8 bits, colours stored as luminance and differences, and the XYZ
+	 * of digital cinema. The signals come from
+	 * test_signals/tools/gen_mxf_samples.sh. The references were captured from
+	 * the pipeline and compared with the conversion computed apart from
+	 * ffmpeg's samples: identical for RGB, at most 1 or 2 levels away for the
+	 * others, by rounding. */
+	for (const [name, file] of [
+		['12-bit grey', 'testcard_grey12.jp2'],
+		['16-bit RGB', 'testcard_rgb16.jp2'],
+		['sYCC 4:2:0', 'testcard_sycc420.jp2'],
+		['10-bit 4:2:2', 'testcard_422_10.j2c'],
+		['digital cinema XYZ', 'testcard_xyz.j2c']]) {
+		it('should decode ' + name + ' ' + file + ' to rgb with worker', (done) => {
+			create_pixel_test('img',
+				'universal-img_1',
+				SOLVER_MINIMAL,
+				"openjpeg_1",
+				TS + "j2k/" + file,
+				TS + "out/openjpeg/" + file.replace(/\.[^.]*$/, '.png'),
+				done,
+				"rgb"
+			);
+		}).timeout(30000);
+	}
 });
