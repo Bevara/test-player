@@ -14,6 +14,12 @@ describe('#mesh3d', () => {
 	// the number of triangles, the area and the box of both were compared, and
 	// the drawings were looked at beside those of three.js (FBXLoader).
 	//
+	// The land_* clouds come from tools/gen_las_samples.py, autzen_trim.laz and
+	// copc.laz from the tests of PDAL. Every point (coordinates, class, colour)
+	// was compared with laspy, for LAS, and with LASzip, for LAZ, on some 400 files of
+	// all the point formats (LAZ 4 and 5 are not read): no difference. land_rgb8, land_rgb16 and
+	// land_channels are the same cloud, so their references are the same.
+	//
 	// The references are the pipeline outputs. The renderer built natively
 	// gives them pixel for pixel with -ffp-contract=off; with fused
 	// multiply-adds, a few tens of pixels differ.
@@ -53,6 +59,13 @@ describe('#mesh3d', () => {
 		['blender_suzanne_multimaterial_7400_binary.fbx', 'blender_suzanne_multimaterial_7400_binary_fbx', 'FBX 7400, a material per face'],
 		['maya_kenney_character_7700_binary.fbx', 'maya_kenney_character_7700_binary_fbx', 'FBX 7700, skinned character'],
 		['maya_axes_7700_ascii.fbx', 'maya_axes_7700_ascii_fbx', 'FBX 7700 as text, concave polygons'],
+		['land_rgb8.las', 'land_rgb8_las', 'LAS 1.2, colours on 8 bits'],
+		['land_rgb16.laz', 'land_rgb16_laz', 'LAZ 1.2, colours, time and extra bytes'],
+		['land_channels.laz', 'land_channels_laz', 'LAZ 1.4, four scanner channels'],
+		['land_noise.laz', 'land_noise_laz', 'LAZ 1.4, height scale, noise left out'],
+		['land_degrees.laz', 'land_degrees_laz', 'LAZ 1.2, longitudes and latitudes'],
+		['autzen_trim.laz', 'autzen_trim_laz', 'LAZ 1.2, a real survey'],
+		['copc.laz', 'copc_laz', 'LAZ 1.4, COPC'],
 	];
 
 	cases.forEach(([signal, ref, label]) => {
