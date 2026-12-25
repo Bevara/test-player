@@ -14,6 +14,13 @@ window.SOLVER = 'mm_solver_1.0.12';
  * passing on a laptop whose build/dist still held the old file. */
 window.SOLVER_MINIMAL = 'mm_solver_minimal_1.0.5';
 
+/* A tag left in the page keeps its solver, and Chrome refuses the 124th Wasm
+ * memory of a page ("Cannot allocate Wasm memory for new instance"). Most tests
+ * go through create_test, which leaves its tag: on Jenkins everything after the
+ * 173rd test failed, each one waiting for its whole timeout (#193: 225 failures,
+ * 3 h 23). */
+afterEach(() => document.querySelectorAll('[is^="universal-"]').forEach((el) => el.remove()));
+
 function create_test(tag, extension, using_attribute, with_atribute, test_file, reference_file, done, out, useCache, noWorker) {
   let img;
   new Promise(function (resolve, reject) {
