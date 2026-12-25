@@ -20,6 +20,8 @@ describe('#omaf', () => {
 	it('should show a cube map', view("cmp.mp4"));
 	it('should show a cube map packed by regions, turned, with guard bands', view("cmp-rwpk.mp4"));
 	it('should show one view of a stereo video', view("erp-stereo.mp4"));
+	// Viewport-dependent: sixteen tracks hold a tile each, two more only refer to them.
+	it('should show a picture built from the tiles of other tracks', view("erp-viewport.mp4"));
 
 	// Up to 1.0.10 the session of an interactive canvas outlived its element, and
 	// kept the main thread of the page busy for good. The page is free when it
