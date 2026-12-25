@@ -1,9 +1,10 @@
 describe('#geomap', () => {
 	// The ne_110m_* signals are Natural Earth's (public domain); the others come
-	// from test_signals/tools/gen_geo_samples.py.
+	// from test_signals/tools/gen_geo_samples.py and gen_gpkg_samples.py.
 	//
 	// The coordinates read were compared with GDAL's on these files and on 94
-	// of GDAL's own test files: the same, point for point. The surfaces of
+	// of GDAL's own test files: the same, point for point (GDAL cuts arcs in
+	// more points). The surfaces of
 	// Natural Earth's countries were filled again with Pillow, and are the same
 	// but for the pixels of their edges.
 	//
@@ -17,6 +18,8 @@ describe('#geomap', () => {
 		['styles.kmz', 'styles_kml', 'KMZ'],
 		['hike.gpx', 'hike_gpx', 'GPX, tracks, route and waypoints'],
 		['ne_110m_rivers.shp', 'ne_110m_rivers_shp', 'Shapefile, lines'],
+		['atlas.gpkg', 'atlas_gpkg', 'GeoPackage, layers in degrees and in web map coordinates'],
+		['curves.gpkg', 'curves_gpkg', 'GeoPackage, curves and every other geometry, in metres'],
 		['metres.shp', 'metres_shp', 'Shapefile, surfaces with holes and measures, in metres'],
 	];
 
