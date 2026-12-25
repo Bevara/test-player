@@ -78,6 +78,36 @@ describe('#simpleimg', () => {
 		['FITS/testcard_int32_bscale.fits', 'fits_testcard_int32_bscale', 'FITS 32-bit integers with BSCALE and BZERO'],
 		['FITS/testcard_int16_blank.fits', 'fits_testcard_int16_blank', 'FITS 16-bit integers with BLANK'],
 		['FITS/testcard_float32_nan.fits', 'fits_testcard_float32_nan', 'FITS 32-bit float with NaN'],
+
+		// Added with simpleimg 1.0.12, from tools/gen_dpx_samples.py: ffmpeg
+		// wrote the layouts its encoder has, the script the others of SMPTE
+		// ST 268. check_dpx_samples.py compares the decoder, built natively,
+		// with ffmpeg's samples: identical pixel for pixel. ffmpeg reads
+		// neither 10-bit packed, nor 10-bit 4:2:2, nor floating point; those
+		// are compared with the samples unpacked by numpy, identical too.
+		['DPX/testcard_gray8.dpx', 'dpx_testcard_gray8', 'DPX 8-bit greyscale'],
+		['DPX/testcard_gray10.dpx', 'dpx_testcard_gray10', 'DPX 10-bit greyscale, filled'],
+		['DPX/testcard_gray12_packed.dpx', 'dpx_testcard_gray12_packed', 'DPX 12-bit greyscale, packed'],
+		['DPX/testcard_gray16.dpx', 'dpx_testcard_gray16', 'DPX 16-bit greyscale'],
+		['DPX/testcard_rgb8.dpx', 'dpx_testcard_rgb8', 'DPX 8-bit RGB'],
+		['DPX/testcard_rgba8.dpx', 'dpx_testcard_rgba8', 'DPX 8-bit RGBA'],
+		['DPX/testcard_abgr8.dpx', 'dpx_testcard_abgr8', 'DPX 8-bit ABGR'],
+		['DPX/testcard_rgb10_be.dpx', 'dpx_testcard_rgb10_be', 'DPX 10-bit RGB, big-endian'],
+		['DPX/testcard_rgb10_le.dpx', 'dpx_testcard_rgb10_le', 'DPX 10-bit RGB, little-endian'],
+		['DPX/testcard_rgb10_methodb.dpx', 'dpx_testcard_rgb10_methodb', 'DPX 10-bit RGB, filled method B'],
+		['DPX/testcard_rgb10_packed.dpx', 'dpx_testcard_rgb10_packed', 'DPX 10-bit RGB, packed'],
+		['DPX/testcard_rgba10.dpx', 'dpx_testcard_rgba10', 'DPX 10-bit RGBA'],
+		['DPX/testcard_rgb12.dpx', 'dpx_testcard_rgb12', 'DPX 12-bit RGB, filled'],
+		['DPX/testcard_rgb12_packed_le.dpx', 'dpx_testcard_rgb12_packed_le', 'DPX 12-bit RGB, packed, little-endian'],
+		['DPX/testcard_rgb16_le.dpx', 'dpx_testcard_rgb16_le', 'DPX 16-bit RGB, little-endian'],
+		['DPX/testcard_rgba16.dpx', 'dpx_testcard_rgba16', 'DPX 16-bit RGBA'],
+		['DPX/testcard_rgb32f_linear.dpx', 'dpx_testcard_rgb32f_linear', 'DPX 32-bit float, linear light'],
+		['DPX/testcard_rgb32f_709_le.dpx', 'dpx_testcard_rgb32f_709_le', 'DPX 32-bit float, video transfer, little-endian'],
+		['DPX/testcard_ycbcr444.dpx', 'dpx_testcard_ycbcr444', 'DPX 8-bit YCbCr 4:4:4'],
+		['DPX/testcard_ycbcr422.dpx', 'dpx_testcard_ycbcr422', 'DPX 8-bit YCbCr 4:2:2'],
+		['DPX/testcard_ycbcr422_10bit.dpx', 'dpx_testcard_ycbcr422_10bit', 'DPX 10-bit YCbCr 4:2:2'],
+		['DPX/testcard_rgb10_bottomup.dpx', 'dpx_testcard_rgb10_bottomup', 'DPX stored bottom row first'],
+		['DPX/testcard_rgb10_columns.dpx', 'dpx_testcard_rgb10_columns', 'DPX stored by columns'],
 	];
 
 	cases.forEach(([signal, ref, label]) => {
