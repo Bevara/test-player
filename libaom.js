@@ -17,4 +17,17 @@ describe('#libaom', () => {
 			600
 		);
 	}).timeout(120000);
+
+	// 10 bits: libaom gives 16-bit samples, brought to 8 bits for the encoder.
+	// A ramp and a moving bar encoded by SVT-AV1 4.3, 25 pictures.
+	it('should decode a 10-bit webm with worker', (done) => {
+		create_structural_video_test(
+			SOLVER,
+			"libaom_1;webmdmx_1;isobmff_1;libx264_1",
+			TS + "AV1/ramp_10bit.webm",
+			done,
+			['vide'],
+			25
+		);
+	}).timeout(120000);
 });
