@@ -20,6 +20,11 @@ describe('#mesh3d', () => {
 	// all the point formats (LAZ 4 and 5 are not read): no difference. land_rgb8, land_rgb16 and
 	// land_channels are the same cloud, so their references are the same.
 	//
+	// The usd_* signals come from tools/gen_usd_samples.py, InterpolationTest.usdz
+	// from the USD working group (usd-wg/assets, CC0). tools/check_usd_samples.py
+	// compares the corners, normals and colours of the triangles with what OpenUSD
+	// composes: the same on these, and on the scenes of usd-wg/assets.
+	//
 	// The references are the pipeline outputs. The renderer built natively
 	// gives them pixel for pixel with -ffp-contract=off; with fused
 	// multiply-adds, a few tens of pixels differ.
@@ -66,6 +71,13 @@ describe('#mesh3d', () => {
 		['land_degrees.laz', 'land_degrees_laz', 'LAZ 1.2, longitudes and latitudes'],
 		['autzen_trim.laz', 'autzen_trim_laz', 'LAZ 1.2, a real survey'],
 		['copc.laz', 'copc_laz', 'LAZ 1.4, COPC'],
+		['usd_package.usdz', 'usd_package_usdz', 'USDZ, layers in folders and a texture'],
+		['InterpolationTest.usdz', 'InterpolationTest_usdz', 'USDZ, textures and animations'],
+		['usd_compose.usda', 'usd_compose_usda', 'USD as text, variants and instances'],
+		['usd_xforms.usda', 'usd_xforms_usda', 'USD as text, every transform operation'],
+		['usd_primvars.usdc', 'usd_primvars_usdc', 'USD, colours and normals of every interpolation'],
+		['usd_inst.usdc', 'usd_inst_usdc', 'USD, point instancer'],
+		['usd_skel.usdc', 'usd_skel_usdc', 'USD, skeleton'],
 	];
 
 	cases.forEach(([signal, ref, label]) => {
@@ -92,6 +104,7 @@ describe('#mesh3d', () => {
 		['TextureSettingsTest.glb', 'TextureSettingsTest_glb', 'GLB, textures that repeat'],
 		['max2009_cube_texture_6100_binary.fbx', 'max2009_cube_texture_6100_binary_fbx', 'FBX, texture inside'],
 		['autzen_trim.laz', 'autzen_trim_laz', 'LAZ, cloud of points'],
+		['usd_package.usdz', 'usd_package_usdz', 'USDZ, texture'],
 	];
 
 	scenes.forEach(([signal, ref, label]) => {
