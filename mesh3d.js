@@ -10,6 +10,10 @@ describe('#mesh3d', () => {
 	// Khronos show their own expected result beside the tested one. The cloud
 	// of points has no second renderer: it was looked at.
 	//
+	// The .fbx come from the tests of ufbx, which has the same scenes as OBJ:
+	// the number of triangles, the area and the box of both were compared, and
+	// the drawings were looked at beside those of three.js (FBXLoader).
+	//
 	// The references are the pipeline outputs. The renderer built natively
 	// gives them pixel for pixel with -ffp-contract=off; with fused
 	// multiply-adds, a few tens of pixels differ.
@@ -39,6 +43,16 @@ describe('#mesh3d', () => {
 		['knot_viscam.stl', 'knot_viscam_stl', 'STL, VisCAM colours'],
 		['knot_colors.obj', 'knot_colors_obj', 'OBJ, colours and relative indices'],
 		['knot_normals.obj', 'knot_normals_obj', 'OBJ, quads with normals'],
+		['concave.obj', 'concave_obj', 'OBJ, concave polygons'],
+		['concave.ply', 'concave_ply', 'PLY, concave polygons'],
+		['max6_teapot_3000_binary.fbx', 'max6_teapot_3000_binary_fbx', 'FBX 3000, 3ds Max 6'],
+		['max7_skin_5000_binary.fbx', 'max7_skin_5000_binary_fbx', 'FBX 5000, skin'],
+		['max2009_cube_texture_6100_binary.fbx', 'max2009_cube_texture_6100_binary_fbx', 'FBX 6100, texture inside'],
+		['maya_textured_cube_7500_binary.fbx', 'maya_textured_cube_7500_binary_fbx', 'FBX 7500, texture inside'],
+		['maya_color_sets_7500_ascii.fbx', 'maya_color_sets_7500_ascii_fbx', 'FBX 7500 as text, colours on the vertices'],
+		['blender_suzanne_multimaterial_7400_binary.fbx', 'blender_suzanne_multimaterial_7400_binary_fbx', 'FBX 7400, a material per face'],
+		['maya_kenney_character_7700_binary.fbx', 'maya_kenney_character_7700_binary_fbx', 'FBX 7700, skinned character'],
+		['maya_axes_7700_ascii.fbx', 'maya_axes_7700_ascii_fbx', 'FBX 7700 as text, concave polygons'],
 	];
 
 	cases.forEach(([signal, ref, label]) => {
