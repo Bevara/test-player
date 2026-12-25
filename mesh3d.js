@@ -25,6 +25,13 @@ describe('#mesh3d', () => {
 	// compares the corners, normals and colours of the triangles with what OpenUSD
 	// composes: the same on these, and on the scenes of usd-wg/assets.
 	//
+	// halite, melilite and molecule.cif come from the Crystallography Open Database
+	// (1000041, 9007369 and 7204732, public domain), 1BNA, 4HHB and ATP.cif from the
+	// Protein Data Bank (CC0); syntax.cif is made for these tests. The atoms that the
+	// symmetry gives, the bonds and the chains of 180 files of both were compared with
+	// what gemmi reads: no difference, but for 3 files that lack their symmetry
+	// operations and are refused.
+	//
 	// The references are the pipeline outputs. The renderer built natively
 	// gives them pixel for pixel with -ffp-contract=off; with fused
 	// multiply-adds, a few tens of pixels differ.
@@ -75,6 +82,13 @@ describe('#mesh3d', () => {
 		['InterpolationTest.usdz', 'InterpolationTest_usdz', 'USDZ, textures and animations'],
 		['usd_compose.usda', 'usd_compose_usda', 'USD as text, variants and instances'],
 		['usd_xforms.usda', 'usd_xforms_usda', 'USD as text, every transform operation'],
+		['halite.cif', 'halite_cif', 'CIF, a salt cut at its cell'],
+		['melilite.cif', 'melilite_cif', 'CIF, a mineral with places shared by two elements'],
+		['molecule.cif', 'molecule_cif', 'CIF, molecules made whole'],
+		['syntax.cif', 'syntax_cif', 'CIF, every way to write it'],
+		['ATP.cif', 'ATP_cif', 'mmCIF, one component'],
+		['1BNA.cif', '1BNA_cif', 'mmCIF, DNA'],
+		['4HHB.cif', '4HHB_cif', 'mmCIF, protein with its ligands'],
 		['usd_primvars.usdc', 'usd_primvars_usdc', 'USD, colours and normals of every interpolation'],
 		['usd_inst.usdc', 'usd_inst_usdc', 'USD, point instancer'],
 		['usd_skel.usdc', 'usd_skel_usdc', 'USD, skeleton'],
@@ -105,6 +119,7 @@ describe('#mesh3d', () => {
 		['max2009_cube_texture_6100_binary.fbx', 'max2009_cube_texture_6100_binary_fbx', 'FBX, texture inside'],
 		['autzen_trim.laz', 'autzen_trim_laz', 'LAZ, cloud of points'],
 		['usd_package.usdz', 'usd_package_usdz', 'USDZ, texture'],
+		['halite.cif', 'halite_cif', 'CIF, balls and sticks'],
 	];
 
 	scenes.forEach(([signal, ref, label]) => {
