@@ -108,6 +108,26 @@ describe('#simpleimg', () => {
 		['DPX/testcard_ycbcr422_10bit.dpx', 'dpx_testcard_ycbcr422_10bit', 'DPX 10-bit YCbCr 4:2:2'],
 		['DPX/testcard_rgb10_bottomup.dpx', 'dpx_testcard_rgb10_bottomup', 'DPX stored bottom row first'],
 		['DPX/testcard_rgb10_columns.dpx', 'dpx_testcard_rgb10_columns', 'DPX stored by columns'],
+
+		// tools/gen_ico_samples.py. Pillow gives the same pixels, on white, for
+		// eleven of them. It takes no account of the mask of 32-bit pictures
+		// without alpha, nor of the depth of pictures of the same size, and fails
+		// on the missing mask: those three are the same as the picture they were
+		// made from.
+		['ICO/icon_1bit.ico', 'ico_icon_1bit', 'ICO 1-bit'],
+		['ICO/icon_4bit.ico', 'ico_icon_4bit', 'ICO 4-bit'],
+		['ICO/icon_8bit.ico', 'ico_icon_8bit', 'ICO 8-bit'],
+		['ICO/icon_16bit.ico', 'ico_icon_16bit', 'ICO 16-bit'],
+		['ICO/icon_24bit.ico', 'ico_icon_24bit', 'ICO 24-bit with a mask'],
+		['ICO/icon_32bit.ico', 'ico_icon_32bit', 'ICO 32-bit with transparency'],
+		['ICO/icon_32bit_mask.ico', 'ico_icon_32bit_mask', 'ICO 32-bit without any alpha, with a mask'],
+		['ICO/icon_bitfields.ico', 'ico_icon_bitfields', 'ICO 32-bit with colour masks'],
+		['ICO/icon_core.ico', 'ico_icon_core', 'ICO with an OS/2 header'],
+		['ICO/icon_nomask.ico', 'ico_icon_nomask', 'ICO cut before the mask'],
+		['ICO/icon_png.ico', 'ico_icon_png', 'ICO holding a PNG'],
+		['ICO/icon_sizes.ico', 'ico_icon_sizes', 'ICO with four sizes'],
+		['ICO/icon_depths.ico', 'ico_icon_depths', 'ICO with three depths'],
+		['ICO/cursor.cur', 'ico_cursor', 'CUR'],
 	];
 
 	cases.forEach(([signal, ref, label]) => {
