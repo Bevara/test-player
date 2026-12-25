@@ -38,6 +38,34 @@ describe('#mxfdmx', () => {
 	// XYZ colours, that openjpeg turns into RGB and rgbyuv into YUV
 	test('digital cinema (JPEG 2000 in XYZ)', "openjpeg_1;rgbyuv_1", "cinema.mxf", ['vide'], 12);
 
+	// Packages, from test_signals/tools/gen_package_samples.py. The page names a
+	// list, the filter fetches the rest of the folder. Every picture has its
+	// number in it: they were checked one by one against the playlists, as were
+	// two packages of ffmpeg's test suite and a 4K master of Netflix.
+	const cinema = "openjpeg_1;rgbyuv_1";
+	// 12 pictures from the middle of the first reel, 14 from the second
+	test('a cinema package (DCP) in two reels, from its asset map', cinema, "dcp/ASSETMAP.xml", ['vide', 'soun'], 26);
+	test('a cinema package of the first kind (Interop), whose asset map has no extension', cinema, "dcp-interop/ASSETMAP", ['vide', 'soun'], 12);
+	// a clip of 6 pictures, then one of 3 played three times
+	test('a master (IMF), from its playlist', cinema, "imf/CPL_edited.xml", ['vide', 'soun'], 15);
+
+	// The sound around what the reels use is a loud noise: a sample too many would
+	// be heard. The reference was captured from the pipeline; it is what the
+	// playlist takes of the two files, mixed down from 5.1, to the rounding.
+	it('should join the sound of the two reels of a DCP on the sample with worker', (done) => {
+		create_test('audio',
+			'universal-audio_1',
+			SOLVER,
+			"mxfdmx_1",
+			TS + "MXF/dcp/ASSETMAP.xml",
+			TS + "out/mxfdmx/two_reels.wav",
+			done,
+			"wav",
+			false,
+			false
+		);
+	}).timeout(30000);
+
 	// One track of sound in one element, as Avid stores it. The reference was
 	// captured from the pipeline; its samples are those of ffmpeg, cut to 16
 	// bits.
