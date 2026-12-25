@@ -1,0 +1,37 @@
+describe('#geomap', () => {
+	// The ne_110m_* signals are Natural Earth's (public domain); the others come
+	// from test_signals/tools/gen_geo_samples.py.
+	//
+	// The coordinates read were compared with GDAL's on these files and on 94
+	// of GDAL's own test files: the same, point for point. The surfaces of
+	// Natural Earth's countries were filled again with Pillow, and are the same
+	// but for the pixels of their edges.
+	//
+	// The references are the pipeline outputs.
+	const cases = [
+		['ne_110m_countries.geojson', 'ne_110m_countries_geojson', 'GeoJSON, surfaces of the whole world'],
+		['ne_110m_places.geojson', 'ne_110m_places_geojson', 'GeoJSON, named points'],
+		['simplestyle.geojson', 'simplestyle_geojson', 'GeoJSON, colours and every geometry'],
+		['antimeridian.geojson', 'antimeridian_geojson', 'GeoJSON, one feature per line, across 180 degrees'],
+		['styles.kml', 'styles_kml', 'KML, shared styles, hidden place and track'],
+		['styles.kmz', 'styles_kml', 'KMZ'],
+		['hike.gpx', 'hike_gpx', 'GPX, tracks, route and waypoints'],
+		['ne_110m_rivers.shp', 'ne_110m_rivers_shp', 'Shapefile, lines'],
+		['metres.shp', 'metres_shp', 'Shapefile, surfaces with holes and measures, in metres'],
+	];
+
+	cases.forEach(([signal, ref, label]) => {
+		it('should draw ' + label + ' to rgb with worker', (done) => {
+			create_pixel_test(
+				'img',
+				'universal-img_1',
+				SOLVER_MINIMAL,
+				"geomap_1",
+				TS + "GEO/" + signal,
+				TS + "out/geomap/" + ref + ".png",
+				done,
+				"rgb"
+			);
+		}).timeout(60000);
+	});
+});
