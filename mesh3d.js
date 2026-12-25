@@ -82,4 +82,21 @@ describe('#mesh3d', () => {
 			);
 		}).timeout(60000);
 	});
+
+	// The scene of the same module, turned by hand in a canvas. The references are
+	// pictures of the canvas (mm_solver_1.0.15, Chrome on macOS), looked at beside
+	// the drawings above: the same view, in perspective. GPUs differ on the
+	// edges, hence a PSNR and not the pixels.
+	const scenes = [
+		['knot_viscam.stl', 'knot_viscam_stl', 'STL, colours'],
+		['TextureSettingsTest.glb', 'TextureSettingsTest_glb', 'GLB, textures that repeat'],
+		['max2009_cube_texture_6100_binary.fbx', 'max2009_cube_texture_6100_binary_fbx', 'FBX, texture inside'],
+		['autzen_trim.laz', 'autzen_trim_laz', 'LAZ, cloud of points'],
+	];
+
+	scenes.forEach(([signal, ref, label]) => {
+		it('should compose ' + label + ' into a canvas', function (done) {
+			create_canvas_view_test(this, SOLVER, "mesh3d_1", TS + "MESH3D/" + signal, TS + "out/mesh3d/" + ref + "_canvas.png", 28, done);
+		}).timeout(60000);
+	});
 });
