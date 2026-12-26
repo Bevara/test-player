@@ -8,6 +8,12 @@ describe('#geomap', () => {
 	// Natural Earth's countries were filled again with Pillow, and are the same
 	// but for the pixels of their edges.
 	//
+	// florence.pmtiles (OpenStreetMap, ODbL) and whitney.pmtiles (USGS) are
+	// samples of the PMTiles specification; the other tiles come from
+	// test_signals/tools/gen_tile_samples.py. The shapes of 79 tiles were compared
+	// with those of mapbox-vector-tile cut by GEOS: the same lengths, areas and
+	// points.
+	//
 	// The references are the pipeline outputs.
 	const cases = [
 		['ne_110m_countries.geojson', 'ne_110m_countries_geojson', 'GeoJSON, surfaces of the whole world'],
@@ -21,6 +27,11 @@ describe('#geomap', () => {
 		['atlas.gpkg', 'atlas_gpkg', 'GeoPackage, layers in degrees and in web map coordinates'],
 		['curves.gpkg', 'curves_gpkg', 'GeoPackage, curves and every other geometry, in metres'],
 		['metres.shp', 'metres_shp', 'Shapefile, surfaces with holes and measures, in metres'],
+		['florence.pmtiles', 'florence_pmtiles', 'PMTiles, a street map of vector tiles'],
+		['whitney.pmtiles', 'whitney_pmtiles', 'PMTiles, WebP pictures'],
+		['world.mbtiles', 'world_mbtiles', 'MBTiles, vector tiles in two tables, one without row numbers'],
+		['whitney.mbtiles', 'whitney_mbtiles', 'MBTiles, JPEG pictures'],
+		['europe.mvt', 'europe_mvt', 'one vector tile, with layers of its own'],
 	];
 
 	cases.forEach(([signal, ref, label]) => {
