@@ -45,6 +45,17 @@ describe('#mesh3d', () => {
 	// The references are the pipeline outputs. The renderer built natively
 	// gives them pixel for pixel with -ffp-contract=off; with fused
 	// multiply-adds, a few tens of pixels differ.
+	//
+	// They date from when one filter read every format; since then each format but STL,
+	// OBJ and PLY has a filter of its own, which gives the model to mesh3d as it is in
+	// memory. No pixel has changed.
+	const readers = {
+		glb: 'meshgltf_1', gltf: 'meshgltf_1', fbx: 'meshfbx_1', '3mf': 'mesh3mf_1',
+		usdz: 'meshusd_1', usda: 'meshusd_1', usdc: 'meshusd_1',
+		las: 'meshscan_1', laz: 'meshscan_1', e57: 'meshscan_1', cif: 'meshcif_1',
+	};
+	const filters = (signal) => [readers[signal.split('.').pop()], 'mesh3d_1'].filter(Boolean).join(';');
+
 	const cases = [
 		['BoxTextured_embedded.gltf', 'BoxTextured_embedded_gltf', 'glTF with its data inside'],
 		['BoxVertexColors.glb', 'BoxVertexColors_glb', 'GLB, colours on the vertices'],
@@ -115,7 +126,7 @@ describe('#mesh3d', () => {
 				'img',
 				'universal-img_1',
 				SOLVER_MINIMAL,
-				"mesh3d_1",
+				filters(signal),
 				TS + "MESH3D/" + signal,
 				TS + "out/mesh3d/" + ref + ".png",
 				done,
@@ -140,7 +151,7 @@ describe('#mesh3d', () => {
 
 	scenes.forEach(([signal, ref, label]) => {
 		it('should compose ' + label + ' into a canvas', function (done) {
-			create_canvas_view_test(this, SOLVER, "mesh3d_1", TS + "MESH3D/" + signal, TS + "out/mesh3d/" + ref + "_canvas.png", 28, done);
+			create_canvas_view_test(this, SOLVER, filters(signal), TS + "MESH3D/" + signal, TS + "out/mesh3d/" + ref + "_canvas.png", 28, done);
 		}).timeout(60000);
 	});
 });
