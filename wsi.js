@@ -1,5 +1,6 @@
 // The slides of digital microscopes, shown whole by the wsi filter: Aperio
-// (.svs), Hamamatsu (.ndpi) and Zeiss (.czi). The signals, their origins and their
+// (.svs), Hamamatsu (.ndpi) and Zeiss (.czi). It opens the files and puts the tiles
+// together; the decoder of their format is another filter. The signals, their origins and their
 // licences are in test_signals/tools/gen_wsi_samples.py.
 //
 // The references do not come from the filter: OpenSlide read the first four and
@@ -19,11 +20,11 @@ describe('wsi', () => {
 			return ctx.getImageData(0, 0, bitmap.width, bitmap.height);
 		});
 
-	const draw = (file) => {
+	const draw = (file, decoder) => {
 		const el = document.createElement('img', { is: 'universal-img_1' });
 		el.setAttribute('src', TS + 'WSI/' + file);
 		el.setAttribute('using', SOLVER_MINIMAL);
-		el.setAttribute('with', 'wsi_1');
+		el.setAttribute('with', 'wsi_1;' + decoder);
 		el.setAttribute('script-directory', 'http://localhost:9876/base/build/dist/');
 		el.setAttribute('out', 'rgb');
 		el.setAttribute('test', '');
@@ -32,17 +33,17 @@ describe('wsi', () => {
 	};
 
 	const cases = [
-		['aperio_jpeg.svs', 'an Aperio slide in JPEG'],
-		['aperio_j2k.svs', 'an Aperio slide in JPEG 2000'],
-		['aperio_pyramid.svs', 'an Aperio slide kept at two sizes, without its label'],
-		['hamamatsu.ndpi', 'a Hamamatsu slide'],
-		['zeiss_brightfield.czi', 'a Zeiss slide in JPEG XR, from its overview'],
-		['zeiss_fluorescence.czi', 'four stains of a Zeiss slide, two scenes, the middle focal plane'],
+		['aperio_jpeg.svs', 'libjpeg_1', 'an Aperio slide in JPEG'],
+		['aperio_j2k.svs', 'openjpeg_1', 'an Aperio slide in JPEG 2000'],
+		['aperio_pyramid.svs', 'libjpeg_1', 'an Aperio slide kept at two sizes, without its label'],
+		['hamamatsu.ndpi', 'libjpeg_1', 'a Hamamatsu slide'],
+		['zeiss_brightfield.czi', 'libjxr_1', 'a Zeiss slide in JPEG XR, from its overview'],
+		['zeiss_fluorescence.czi', 'libjxr_1', 'four stains of a Zeiss slide, two scenes, the middle focal plane'],
 	];
 
-	cases.forEach(([file, label]) => {
+	cases.forEach(([file, decoder, label]) => {
 		it('should show ' + label, () => Promise.all([
-			draw(file),
+			draw(file, decoder),
 			pixels(TS + 'out/wsi/' + file.replace('.', '_') + '.png'),
 		]).then(([got, expected]) => {
 			if (got.width !== expected.width || got.height !== expected.height)
