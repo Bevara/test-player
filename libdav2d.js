@@ -1,28 +1,39 @@
 describe('#libdav2d', () => {
-	// Test fonctionnel sans reference, comme libde265.js / libgif.js : UVideo.ts
-	// fixe en dur la destination "out.mp4" et le transcodage ["c=avc"], donc tout
-	// test video doit inclure un encodeur (libx264_1) et un multiplexeur
-	// (isobmff_1, qui apporte mp4mx) quel que soit le decodeur teste. Ce qui est
-	// verifie ici, c'est que les images AV2 traversent le graphe jusqu'a
-	// l'encodeur.
+	// Same "video" tag structure as libxevd.js and libdavs2.js: UVideo.ts
+	// hardcodes destination "out.mp4" and transcode ["c=avc"], so a raw video
+	// decoder always needs the encoder (libx264_1) and the mp4 muxer
+	// (isobmff_1) in the graph, and the check is structural.
 	//
-	// La conformite du decodage, elle, est verifiee hors karma et de facon
-	// exacte : le meme decoupage en unites temporelles et la meme recopie de
-	// plans que dec_av2.c, compiles d'un cote en natif et de l'autre en wasm
-	// contre libdav2d.a, donnent une sortie YUV identique au bit pres sur les
-	// 10 flux de dav2d-test-data (voir test_signals/AV2/PROVENANCE.md).
-	it('should decode avm-v15.0.0-bus.352x288.l10.deltaq1.obu with worker', (done) => {
-		create_test('video',
-			'universal-video_1',
+	// The decoding itself was checked outside karma, exactly: libdav2d.a, built
+	// for WebAssembly and natively, and avmdec, the reference decoder, give the
+	// same samples bit for bit on these streams (see AV2/PROVENANCE.md in
+	// test_signals).
+
+	// avm 1.0.0, the version of the final specification. The stream gives its
+	// frame rate, 30 fps, which the filter reads. At 200 KB it does not come in
+	// one block: only the first 108 pictures came out while the filter did not
+	// ask for the whole file.
+	it('should decode bbb_640x360_30fps.obu with worker', (done) => {
+		create_structural_video_test(
 			SOLVER,
 			"libdav2d_1;isobmff_1;libx264_1",
-			TS + "AV2/avm-v15.0.0-bus.352x288.l10.deltaq1.obu",
-			null,
+			TS + "AV2/bbb_640x360_30fps.obu",
 			done,
-			"mp4",
-			false,
-			false
+			['vide'],
+			288
 		);
 	}).timeout(120000);
 
+	// From the test data of dav2d, written by avm 15.0.0, before the final
+	// specification. No frame rate in it: 25 fps by default.
+	it('should decode avm-v15.0.0-bus.352x288.l10.deltaq1.obu with worker', (done) => {
+		create_structural_video_test(
+			SOLVER,
+			"libdav2d_1;isobmff_1;libx264_1",
+			TS + "AV2/avm-v15.0.0-bus.352x288.l10.deltaq1.obu",
+			done,
+			['vide'],
+			10
+		);
+	}).timeout(120000);
 });
