@@ -26,6 +26,10 @@ describe('#mesh3d', () => {
 	// all the point formats (LAZ 4 and 5 are not read): no difference. land_rgb8, land_rgb16 and
 	// land_channels are the same cloud, so their references are the same.
 	//
+	// A COPC file of over 3 million points is read by levels; none is here, for its
+	// size. On autzen-classified.copc.laz (10.6 million points, 81 MB) the points
+	// of the first levels are those that laspy gives.
+	//
 	// The usd_* signals come from tools/gen_usd_samples.py, InterpolationTest.usdz
 	// from the USD working group (usd-wg/assets, CC0). tools/check_usd_samples.py
 	// compares the corners, normals and colours of the triangles with what OpenUSD
