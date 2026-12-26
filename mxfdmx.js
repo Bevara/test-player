@@ -33,10 +33,24 @@ describe('#mxfdmx', () => {
 	// pictures are shown: the demultiplexer reads it in the pictures
 	test('H.264 with B pictures', "", "avc_long.mxf", ['vide', 'soun'], 50);
 	test('DV', "libdv_1", "dv25.mxf", ['vide', 'soun'], 20);
+	// Decoded by libdv from its version 1.1.0. The bytes are those that ffmpeg
+	// finds.
+	test('DVCPRO50', "libdv_1", "dvcpro50.mxf", ['vide', 'soun'], 15);
+	test('DVCPRO HD in 1080 lines', "libdv_1", "dvcprohd_1080i50.mxf", ['vide', 'soun'], 10);
 	test('ProRes 422', "prores_1", "prores.mxf", ['vide', 'soun'], 25);
 	test('JPEG 2000 4:2:2 in 10 bits', "openjpeg_1", "j2k_422_10.mxf", ['vide', 'soun'], 25);
 	// XYZ colours, that openjpeg turns into RGB and rgbyuv into YUV
 	test('digital cinema (JPEG 2000 in XYZ)', "openjpeg_1;rgbyuv_1", "cinema.mxf", ['vide'], 12);
+
+	// Uncompressed pictures, from test_signals/tools/gen_mxf_raw_samples.py: the
+	// filter turns them into 4:2:0 itself. Compared outside the player with what
+	// the files were made from: 4:2:2 is exact, RGB within one level.
+	test('uncompressed 4:2:2 in 8 bits', "", "raw_uyvy.mxf", ['vide'], 6);
+	test('uncompressed 4:2:2 in 10 bits', "", "raw_v210.mxf", ['vide'], 6);
+	// the whole track in one element
+	test('uncompressed RGB in 10 bits', "", "raw_rgb10.mxf", ['vide'], 6);
+	// the second field after the first
+	test('uncompressed interlaced pictures', "", "raw_fields.mxf", ['vide'], 6);
 
 	// Packages, from test_signals/tools/gen_package_samples.py. The page names a
 	// list, the filter fetches the rest of the folder. Every picture has its
