@@ -62,7 +62,8 @@ describe('#grib', () => {
 				'img',
 				'universal-img_1',
 				solver,
-				"grib_1",
+				// the fields packed in JPEG 2000 are left to the decoder of that format
+				signal.includes('jpeg2000') ? 'grib_1;openjpeg_1' : 'grib_1',
 				TS + "GRIB/" + signal,
 				TS + "out/grib/" + reference + ".png",
 				done,
