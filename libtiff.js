@@ -79,7 +79,8 @@ describe('#libtiff', () => {
 			create_pixel_test('img',
 				'universal-img_1',
 				SOLVER_MINIMAL,
-				"libtiff_1",
+				// the strips and tiles in JPEG are left to the decoder of that format
+				label.includes('JPEG') ? 'libtiff_1;libjpeg_1' : 'libtiff_1',
 				TS + "GEOTIFF/" + name + ".tif",
 				TS + "out/libtiff/" + name + ".png",
 				done,
