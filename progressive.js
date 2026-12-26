@@ -129,6 +129,19 @@ describe('#progressive', () => {
 		);
 	}).timeout(240000);
 
+	// An MP4 whose video, AV2, the browser cannot read while it reads the sound:
+	// both tracks are converted, and the pictures, stored out of display order,
+	// must still make one range from 0.
+	it('should stream bbb_640x360_30fps.mp4 (AV2 and Opus) as one contiguous range', function (done) {
+		skipWithoutMse(this);
+		create_progressive_test(
+			"isobmff_1;libdav2d_1;mp4mx_1;libx264_1;libopus_1;libopusenc_1",
+			TS + "AV2/bbb_640x360_30fps.mp4",
+			9.6, 0.1, 110000,
+			done
+		);
+	}).timeout(120000);
+
 	// Several progressive tags at once. They run in the page's own thread, so
 	// each one starts its own instance of the solver from the same factory,
 	// libgpac. The downloader kept its fetch registry on that factory: every

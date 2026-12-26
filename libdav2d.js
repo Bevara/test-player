@@ -36,4 +36,30 @@ describe('#libdav2d', () => {
 			10
 		);
 	}).timeout(120000);
+
+	// The same pictures in an MP4 file, as the AV2 binding of the Alliance for
+	// Open Media stores them: units without temporal delimiter, sequence header
+	// in the sample entry (av02), pictures stored out of display order.
+	it('should decode bbb_640x360_30fps.mp4 (av02 and Opus) with worker', (done) => {
+		create_structural_video_test(
+			SOLVER,
+			"isobmff_1;libdav2d_1;mp4mx_1;libx264_1",
+			TS + "AV2/bbb_640x360_30fps.mp4",
+			done,
+			['vide', 'soun'],
+			288
+		);
+	}).timeout(120000);
+
+	// au02: the sequence header is in the samples only.
+	it('should decode bbb_640x360_au02.mp4 (au02) with worker', (done) => {
+		create_structural_video_test(
+			SOLVER,
+			"isobmff_1;libdav2d_1;mp4mx_1;libx264_1",
+			TS + "AV2/bbb_640x360_au02.mp4",
+			done,
+			['vide'],
+			36
+		);
+	}).timeout(120000);
 });
