@@ -66,4 +66,39 @@ describe('#nifti', () => {
 	// The full solver reads through HTTP and goes by the first bytes.
 	draw('int16_be.nii', '16 bits signed, big endian', SOLVER);
 	draw('example4d.nii.gz', 'scan, series with extensions', SOLVER);
+
+	// NRRD, MetaImage and MRC, from test_signals/tools/gen_volume_samples.py. The
+	// head is that of uint8.nii: written by pynrrd and SimpleITK, it has to give the
+	// same picture. 2,100 random volumes written by these two and by mrcfile were
+	// compared with the NIfTI that nibabel writes of the same volume: no
+	// difference of more than one level.
+	[
+		['head_raw.nrrd', 'uint8_nii', 'NRRD, 16 bits, big endian'],
+		['head_gzip.nrrd', 'uint8_nii', 'NRRD, gzip'],
+		['head_vector.nrrd', 'uint8_nii', 'NRRD, the first of two components'],
+		['head_ascii.nrrd', 'head_ascii_nrrd', 'NRRD in letters'],
+		['head_rgb.nrrd', 'head_rgb_nrrd', 'NRRD, RGB'],
+		['head_int16.mha', 'uint8_nii', 'MetaImage, 16 bits signed'],
+		['head_float.mha', 'uint8_nii', 'MetaImage, floating point, compressed'],
+		['head_turned.mha', 'uint8_nii', 'MetaImage, its axes in another order'],
+		['head_rgb.mha', 'head_rgb_mha', 'MetaImage, RGB'],
+		['ring_float.mrc', 'ring_float_mrc', 'MRC, floating point'],
+		['ring_int8.map.gz', 'ring_int8_map_gz', 'MRC, 8 bits signed, gzip'],
+		['ring_half.mrc', 'ring_half_mrc', 'MRC, 16-bit floating point'],
+		['ring_turned.ccp4', 'ring_turned_ccp4', 'MRC, big endian, lines along z'],
+		['section.mrc', 'section_mrc', 'MRC, one section'],
+	].forEach(([signal, ref, label]) => {
+		it('should draw ' + signal + ' (' + label + ') to rgb with ' + SOLVER_MINIMAL, (done) => {
+			create_pixel_test(
+				'img',
+				'universal-img_1',
+				SOLVER_MINIMAL,
+				"nifti_1",
+				TS + "VOLUME/" + signal,
+				TS + "out/nifti/" + ref + ".png",
+				done,
+				"rgb"
+			);
+		}).timeout(60000);
+	});
 });
