@@ -62,4 +62,29 @@ describe('#libtiff', () => {
 			"rgb"
 		);
 	}).timeout(60000);
+
+	// Maps, elevations and measures. The signals come from
+	// test_signals/tools/gen_geotiff_samples.py (see GEOTIFF/README.md). The means
+	// of their pixels are those of GDAL 3.12, here and on 229 of its own test files
+	// and of rasterio's. The references are the pipeline outputs.
+	[
+		['whitney', 'elevations in floating point, with a part that is not known'],
+		['earth', 'elevations of land and sea on 16 bits, big-endian'],
+		['classes', 'classes with a palette'],
+		['sentinel2', 'four named bands of a satellite, in Zstandard'],
+		['ortho', 'a cloud optimized BigTIFF in JPEG, with a mask'],
+		['waves', 'a measure in floating point without a place on Earth'],
+	].forEach(([name, label]) => {
+		it('should draw ' + label + ' to rgb with worker', (done) => {
+			create_pixel_test('img',
+				'universal-img_1',
+				SOLVER_MINIMAL,
+				"libtiff_1",
+				TS + "GEOTIFF/" + name + ".tif",
+				TS + "out/libtiff/" + name + ".png",
+				done,
+				"rgb"
+			);
+		}).timeout(60000);
+	});
 });
