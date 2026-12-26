@@ -71,7 +71,8 @@ describe('#nifti', () => {
 	// head is that of uint8.nii: written by pynrrd and SimpleITK, it has to give the
 	// same picture. 2,100 random volumes written by these two and by mrcfile were
 	// compared with the NIfTI that nibabel writes of the same volume: no
-	// difference of more than one level.
+	// difference of more than one level, but in one oblique file whose axes NIfTI
+	// rounds to 32 bits; with the same axes it is identical too.
 	[
 		['head_raw.nrrd', 'uint8_nii', 'NRRD, 16 bits, big endian'],
 		['head_gzip.nrrd', 'uint8_nii', 'NRRD, gzip'],
