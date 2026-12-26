@@ -21,7 +21,7 @@ describe('webifc', () => {
 				'img',
 				'universal-img_1',
 				SOLVER_MINIMAL,
-				"webifc_1;mesh3d_1",
+				"webifc_1;meshgltf_1;mesh3d_1",
 				TS + "IFC/" + signal + ".ifc",
 				TS + "out/webifc/" + signal + ".png",
 				done,
@@ -35,7 +35,7 @@ describe('webifc', () => {
 	// hence a PSNR.
 	[['house', 'the house'], ['terrain', 'the terrain']].forEach(([signal, label]) => {
 		it('should compose ' + label + ' into a canvas', function (done) {
-			create_canvas_view_test(this, SOLVER, "webifc_1;mesh3d_1", TS + "IFC/" + signal + ".ifc", TS + "out/webifc/" + signal + "_canvas.png", 28, done);
+			create_canvas_view_test(this, SOLVER, "webifc_1;meshgltf_1;mesh3d_1", TS + "IFC/" + signal + ".ifc", TS + "out/webifc/" + signal + "_canvas.png", 28, done);
 		}).timeout(60000);
 	});
 });
