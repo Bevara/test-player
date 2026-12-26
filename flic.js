@@ -12,7 +12,7 @@ describe('#flic', () => {
 	//
 	// The FLC shows 24 pictures where ffprobe counts 25: the file ends with
 	// the ring frame, which only leads back to the first picture.
-	const modules = "flic_1;rgbyuv_1;isobmff_1;libx264_1";
+	const modules = "flic_1;rgbyuv_1;mp4mx_1;libx264_1";
 
 	function test(name, signal, pictures) {
 		it('should decode ' + name + ' with worker', (done) => {

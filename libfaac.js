@@ -11,7 +11,7 @@ describe('#libfaac', () => {
 		const el = document.createElement('audio', { "is": "universal-audio_1" });
 		el.setAttribute("src", TS + "wav/geminiani48.wav");
 		el.setAttribute("using", SOLVER);
-		el.setAttribute("with", "rfpcm_1;libfaac_1;isobmff_1");
+		el.setAttribute("with", "rfpcm_1;libfaac_1;mp4mx_1");
 		el.setAttribute("out", "mp4");
 		el.setAttribute("script-directory", "http://localhost:9876/base/build/dist/");
 		el.setAttribute("use-worker", "");

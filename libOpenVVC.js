@@ -9,7 +9,7 @@ describe('#libOpenVVC', () => {
 		create_test('video',
 			'universal-video_1',
 			SOLVER,
-			"libOpenVVC_1;isobmff_1;libx264_1",
+			"isobmff_1;libOpenVVC_1;mp4mx_1;libx264_1",
 			TS + "VVC/NovosobornayaSquare_640x360.mp4",
 			null,
 			done,

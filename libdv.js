@@ -9,7 +9,7 @@ describe('#libdv', () => {
 	// rounding of two inverse transforms, the 16-bit and 12-bit sound identical
 	// sample for sample, and in the output 440 Hz on the left, 880 Hz on the
 	// right, and the 4:3 or 16:9 shape.
-	const with_dv = "libdv_1;isobmff_1;libx264_1;libopusenc_1";
+	const with_dv = "libdv_1;mp4mx_1;libx264_1;libopusenc_1";
 
 	it('should decode a raw PAL capture with worker', (done) => {
 		create_structural_video_test(
@@ -59,7 +59,7 @@ describe('#libdv', () => {
 	it('should decode a QuickTime file with worker', (done) => {
 		create_structural_video_test(
 			SOLVER,
-			with_dv,
+			"isobmff_1;" + with_dv,
 			TS + "DV/testcard.mov",
 			done,
 			['vide', 'soun'],
@@ -74,7 +74,7 @@ describe('#libdv', () => {
 	it('should decode DVCPRO HD in 720 lines, in QuickTime, with worker', (done) => {
 		create_structural_video_test(
 			SOLVER,
-			with_dv,
+			"isobmff_1;" + with_dv,
 			TS + "DV/dvcprohd_720p50.mov",
 			done,
 			['vide', 'soun'],

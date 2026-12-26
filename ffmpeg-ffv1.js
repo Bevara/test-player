@@ -18,7 +18,7 @@ describe('#ffmpeg-ffv1', () => {
 	it('should decode testcard.avi (FFV1) with worker', (done) => {
 		create_structural_video_test(
 			SOLVER,
-			"avidmx_1;ffmpeg-ffv1_1;isobmff_1;libx264_1",
+			"avidmx_1;ffmpeg-ffv1_1;mp4mx_1;libx264_1",
 			TS + "FFV1/testcard.avi",
 			done,
 			['vide'],

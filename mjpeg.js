@@ -33,7 +33,7 @@ describe('#mjpeg', () => {
 	it('should decode testcard.avi with worker', (done) => {
 		create_structural_video_test(
 			SOLVER,
-			"avidmx_1;libjpeg_1;rgbyuv_1;isobmff_1;libx264_1",
+			"avidmx_1;libjpeg_1;rgbyuv_1;mp4mx_1;libx264_1",
 			TS + "MJPEG/testcard.avi",
 			done,
 			['vide'],

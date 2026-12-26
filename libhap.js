@@ -6,7 +6,7 @@ describe('#libhap', () => {
 	// libhap_1 declares those as input and outputs RGB24.
 	//
 	// The graph has five filters: UVideo.ts hardcodes "out.mp4" and
-	// ["c=avc"], so x264 (libx264_1) and the mp4 muxer (isobmff_1) close the
+	// ["c=avc"], so x264 (libx264_1) and the mp4 muxer (mp4mx_1) close the
 	// chain, and rgbyuv_1 sits between the decoder and x264, because x264
 	// takes planar YUV and every decoder here outputs packed RGB (see
 	// mjpeg.js). Without rgbyuv_1 the graph still resolves - mp4mx accepts
@@ -63,7 +63,7 @@ describe('#libhap', () => {
 			const el = document.createElement('video', { "is": "universal-video_1" });
 			el.setAttribute("src", TS + "HAP/testcard_" + name + ".mov");
 			el.setAttribute("using", SOLVER);
-			el.setAttribute("with", "isobmff_1;libhap_1;rgbyuv_1;isobmff_1;libx264_1");
+			el.setAttribute("with", "isobmff_1;libhap_1;rgbyuv_1;mp4mx_1;libx264_1");
 			el.setAttribute("script-directory", "http://localhost:9876/base/build/dist/");
 			el.setAttribute("test", "");
 			document.body.appendChild(el);

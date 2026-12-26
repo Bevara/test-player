@@ -10,7 +10,7 @@ describe('#prores', () => {
 	//  - its transform passes the accuracy test of annex A;
 	//  - no sample differs from ffmpeg's by more than one unit of 10 or 12 bits;
 	//  - nor from those of Apple's decoder, but for a few rows explained there.
-	const modules = "prores_1;isobmff_1;libx264_1";
+	const modules = "isobmff_1;prores_1;mp4mx_1;libx264_1";
 
 	function test(name, with_modules, signal, tracks, pictures) {
 		it('should decode ' + name + ' with worker', (done) => {

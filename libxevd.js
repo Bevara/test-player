@@ -2,7 +2,7 @@ describe('#libxevd', () => {
 	// Same "video" tag structure as libdavs2.js and libuavs3d.js: UVideo.ts
 	// hardcodes destination "out.mp4" and transcode ["c=avc"], so a raw video
 	// decoder always needs the encoder (libx264_1) and the mp4 muxer
-	// (isobmff_1) in the graph, and the check is functional.
+	// (mp4mx_1) in the graph, and the check is functional.
 	//
 	// SOLVER (the full solver), not mm_solver_minimal_1.0.1: isobmff needs about fifty GPAC symbols
 	// the minimal solver does not export (see libalac.js for the detail).
@@ -18,7 +18,7 @@ describe('#libxevd', () => {
 	it('should decode testcard.evc with worker', (done) => {
 		create_structural_video_test(
 			SOLVER,
-			"libxevd_1;isobmff_1;libx264_1",
+			"libxevd_1;mp4mx_1;libx264_1",
 			TS + "EVC/testcard.evc",
 			done,
 			['vide'],

@@ -2,7 +2,7 @@ describe('#libutvideo', () => {
 	// Same "video" tag structure as libdavs2.js and libxevd.js: UVideo.ts
 	// hardcodes destination "out.mp4" and transcode ["c=avc"], so a raw video
 	// decoder always needs the encoder (libx264_1) and the mp4 muxer
-	// (isobmff_1) in the graph, and the check is functional.
+	// (mp4mx_1) in the graph, and the check is functional.
 	//
 	// Note the graph has four filters, not three. Ut Video has no container of
 	// its own - it lives inside AVI - and the repository already reads AVI, so
@@ -26,7 +26,7 @@ describe('#libutvideo', () => {
 	it('should decode testcard.avi with worker', (done) => {
 		create_structural_video_test(
 			SOLVER,
-			"avidmx_1;libutvideo_1;isobmff_1;libx264_1",
+			"avidmx_1;libutvideo_1;mp4mx_1;libx264_1",
 			TS + "UTVIDEO/testcard.avi",
 			done,
 			['vide'],

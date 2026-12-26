@@ -83,7 +83,7 @@ describe('#libjpegxs', () => {
 			const el = document.createElement('video', { "is": "universal-video_1" });
 			el.setAttribute("src", TS + "JXS/" + file);
 			el.setAttribute("using", SOLVER);
-			el.setAttribute("with", "isobmff_1;libjpegxs_1;rgbyuv_1;isobmff_1;libx264_1");
+			el.setAttribute("with", "isobmff_1;libjpegxs_1;rgbyuv_1;mp4mx_1;libx264_1");
 			el.setAttribute("script-directory", "http://localhost:9876/base/build/dist/");
 			el.setAttribute("test", "");
 			document.body.appendChild(el);

@@ -10,7 +10,7 @@ describe('#libx264', () => {
 	it('should transcode Big_Buck_Bunny_Trailer_400p.ogv to mp4 with both audio and video tracks', (done) => {
 		create_structural_video_test(
 			SOLVER,
-			"ogg_1;vorbis_1;theora_1;isobmff_1;libx264_1",
+			"ogg_1;vorbis_1;theora_1;mp4mx_1;libx264_1",
 			TS + "ogv/Big_Buck_Bunny_Trailer_400p.ogv",
 			done,
 			['vide', 'soun'],
@@ -48,17 +48,17 @@ describe('#libx264', () => {
 
 	// 2 is "unspecified", 6 is BT.601
 	it('should say BT.601 for an SD broadcast that does not name its matrix', () =>
-		encodedColour("mpegdmx_1;libmpeg2_1;libmad_1;isobmff_1;libx264_1;libopusenc_1", "TS/testcard_dvb.ts")
+		encodedColour("mpegdmx_1;libmpeg2_1;libmad_1;mp4mx_1;libx264_1;libopusenc_1", "TS/testcard_dvb.ts")
 			.then(colour => expect(colour).to.deep.equal([2, 2, 6, 0]))
 	).timeout(60000);
 
 	it('should say BT.601 for what rgbyuv converted', () =>
-		encodedColour("avidmx_1;libjpeg_1;rgbyuv_1;isobmff_1;libx264_1", "MJPEG/testcard.avi")
+		encodedColour("avidmx_1;libjpeg_1;rgbyuv_1;mp4mx_1;libx264_1", "MJPEG/testcard.avi")
 			.then(colour => expect(colour).to.deep.equal([2, 2, 6, 0]))
 	).timeout(60000);
 
 	it('should say nothing for a size that does not tell', () =>
-		encodedColour("mpegdmx_1;libmpeg2_1;libmad_1;isobmff_1;libx264_1;libopusenc_1", "PS/testcard_vcd.mpg")
+		encodedColour("mpegdmx_1;libmpeg2_1;libmad_1;mp4mx_1;libx264_1;libopusenc_1", "PS/testcard_vcd.mpg")
 			.then(colour => expect(colour).to.equal(null))
 	).timeout(60000);
 });

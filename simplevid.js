@@ -7,12 +7,13 @@ describe('#simplevid', () => {
 	// with test_signals/tools/check_oldvid_samples.py: all identical, on these
 	// files and on the variants that gen_oldvid_samples.sh makes (1 to 32 bits,
 	// grey, odd sizes).
-	const with_mov = "simplevid_1;rgbyuv_1;isobmff_1;libx264_1";
-	const with_avi = "avidmx_1;" + with_mov;
+	const modules = "simplevid_1;rgbyuv_1;mp4mx_1;libx264_1";
+	const with_mov = "isobmff_1;" + modules;
+	const with_avi = "avidmx_1;" + modules;
 
-	function test(name, modules, signal, tracks, pictures) {
+	function test(name, with_modules, signal, tracks, pictures) {
 		it('should decode ' + name + ' with worker', (done) => {
-			create_structural_video_test(SOLVER, modules, TS + signal, done, tracks, pictures);
+			create_structural_video_test(SOLVER, with_modules, TS + signal, done, tracks, pictures);
 		}).timeout(60000);
 	}
 

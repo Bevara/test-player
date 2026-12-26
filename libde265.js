@@ -17,7 +17,7 @@ describe('#libde265', () => {
 		const v = document.createElement('video', { is: 'universal-video_1' });
 		v.setAttribute('src', TS + "HEVC/hevcds_720p30_2M_videoonly.mp4");
 		v.setAttribute('using', SOLVER);
-		v.setAttribute('with', "libde265_1;isobmff_1;libx264_1");
+		v.setAttribute('with', "isobmff_1;libde265_1;mp4mx_1;libx264_1");
 		v.setAttribute('script-directory', "http://localhost:9876/base/build/dist/");
 		v.setAttribute('use-worker', "");
 		v.setAttribute('test', "");
@@ -26,7 +26,7 @@ describe('#libde265', () => {
 			.then(src => fetch(src))
 			.then(r => r.arrayBuffer())
 			.then(buf => {
-				console.log(SOLVER + ";libde265_1;isobmff_1;libx264_1 : output of " + buf.byteLength + " bytes");
+				console.log(SOLVER + ";isobmff_1;libde265_1;mp4mx_1;libx264_1 : output of " + buf.byteLength + " bytes");
 				expect(buf.byteLength).to.be.above(1000000);
 				done();
 			})

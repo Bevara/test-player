@@ -3,7 +3,7 @@ describe('#libmpeg2', () => {
 	// in test.js for why. Also fixed here: this test used to list
 	// "ffmpeg-x264_1" as the encoder, which failed with "Cannot find any
 	// filter providing encoding for c=avc" - switched to "libx264_1" (the
-	// native encoder, see libx264.js), which also needs "isobmff_1"
+	// native encoder, see libx264.js), which also needs "mp4mx_1"
 	// explicitly in "with" for muxing. Confirmed working: produces a real
 	// ~6MB mp4 with a video track. Raw MPEG ES source has no audio, so
 	// only 'vide' is checked.
@@ -17,7 +17,7 @@ describe('#libmpeg2', () => {
 	it('should decode centaur_1.mpg (raw MPEG ES) with worker', (done) => {
 		create_structural_video_test(
 			SOLVER,
-			"libmpeg2_1;isobmff_1;libx264_1",
+			"libmpeg2_1;mp4mx_1;libx264_1",
 			TS + "mpeg1/centaur_1.mpg",
 			done,
 			['vide'],
@@ -37,7 +37,7 @@ describe('#libmpeg2', () => {
 	it('should decode testcard.m2v (raw H.262 ES) with worker', (done) => {
 		create_structural_video_test(
 			SOLVER,
-			"libmpeg2_1;isobmff_1;libx264_1",
+			"libmpeg2_1;mp4mx_1;libx264_1",
 			TS + "H262/testcard.m2v",
 			done,
 			['vide'],

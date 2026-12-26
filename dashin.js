@@ -18,7 +18,7 @@ describe('#dashin', () => {
 	it('should join the HEVC tiles of a DASH session with worker', (done) => {
 		create_structural_video_test(
 			SOLVER,
-			hevc + ";libx264_1",
+			hevc + ";mp4mx_1;libx264_1",
 			TS + "SRD/srd-hevc/stream.mpd",
 			done,
 			['vide'],

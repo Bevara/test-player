@@ -9,7 +9,7 @@ describe('#mxfdmx', () => {
 	// same bytes, cut at the same places, and the same samples of sound. The
 	// pictures that leave the player were compared one by one with ffmpeg's: as
 	// many, in the same order, at the same times, and the sound on the sample.
-	const modules = "mxfdmx_1;isobmff_1;libx264_1;libopusenc_1";
+	const modules = "mxfdmx_1;mp4mx_1;libx264_1;libopusenc_1";
 
 	function test(name, more, file, tracks, pictures) {
 		it('should play ' + name + ' in MXF with worker', (done) => {

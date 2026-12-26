@@ -56,7 +56,7 @@ describe('#openh264', () => {
 	it('should transcode testcard_high.mp4 through openh264 and x264', (done) => {
 		create_structural_video_test(
 			SOLVER,
-			"isobmff_1;openh264_1;libx264_1",
+			"isobmff_1;openh264_1;mp4mx_1;libx264_1",
 			TS + "H264/testcard_high.mp4",
 			done,
 			['vide'],

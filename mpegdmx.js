@@ -12,12 +12,12 @@ describe('#mpegdmx', () => {
 	//
 	// H.264 has no decoder here on purpose: the browser plays it, so it goes
 	// into the mp4 as it is. libx264_1 is still needed, see libde265.js.
-	const with_video = "mpegdmx_1;isobmff_1;libx264_1";
+	const with_video = "mpegdmx_1;mp4mx_1;libx264_1";
 
 	it('should demultiplex an HLS segment (H.264 + AAC in TS) with worker', (done) => {
 		create_structural_video_test(
 			SOLVER,
-			with_video + ";libfaad_1",
+			with_video + ";rfnalu_1;libfaad_1",
 			TS + "TS/testcard_hls.ts",
 			done,
 			['vide', 'soun'],
@@ -39,7 +39,7 @@ describe('#mpegdmx', () => {
 	it('should demultiplex an HD broadcast (HEVC + AAC in TS) with worker', (done) => {
 		create_structural_video_test(
 			SOLVER,
-			with_video + ";libde265_1;libfaad_1",
+			with_video + ";rfnalu_1;libde265_1;libfaad_1",
 			TS + "TS/testcard_hevc.ts",
 			done,
 			['vide', 'soun'],
@@ -51,7 +51,7 @@ describe('#mpegdmx', () => {
 	it('should demultiplex an AVCHD recording (H.264 1080i + AC-3 in M2TS) with worker', (done) => {
 		create_structural_video_test(
 			SOLVER,
-			with_video + ";liba52_1;libopusenc_1",
+			with_video + ";rfnalu_1;liba52_1;libopusenc_1",
 			TS + "TS/testcard_avchd.m2ts",
 			done,
 			['vide', 'soun'],

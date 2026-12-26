@@ -7,7 +7,7 @@ describe('#libcineform', () => {
 	// outputs RGB24 through GoPro's CineForm SDK.
 	//
 	// The graph has five filters: UVideo.ts hardcodes "out.mp4" and
-	// ["c=avc"], so x264 (libx264_1) and the mp4 muxer (isobmff_1) close the
+	// ["c=avc"], so x264 (libx264_1) and the mp4 muxer (mp4mx_1) close the
 	// chain, with rgbyuv_1 in between because x264 takes planar YUV (see
 	// libhap.js and mjpeg.js). Without rgbyuv_1 the graph still resolves and
 	// mp4mx writes raw RGB as uncv, so the check wants an avc1/avcC sample
@@ -66,7 +66,7 @@ describe('#libcineform', () => {
 			const el = document.createElement('video', { "is": "universal-video_1" });
 			el.setAttribute("src", TS + "CINEFORM/" + file);
 			el.setAttribute("using", SOLVER);
-			el.setAttribute("with", demux + ";libcineform_1;rgbyuv_1;isobmff_1;libx264_1");
+			el.setAttribute("with", demux + ";libcineform_1;rgbyuv_1;mp4mx_1;libx264_1");
 			el.setAttribute("script-directory", "http://localhost:9876/base/build/dist/");
 			el.setAttribute("test", "");
 			document.body.appendChild(el);

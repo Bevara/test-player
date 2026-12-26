@@ -110,7 +110,7 @@ describe('#progressive', () => {
 	it('should stream testcard_avc_aac.flv (AAC 44.1 kHz -> Opus 48 kHz) as one contiguous range', function (done) {
 		skipWithoutMse(this);
 		create_progressive_test(
-			"flvdmx_1;h264bsd_1;libfaad_1;isobmff_1;libx264_1;libopusenc_1",
+			"flvdmx_1;h264bsd_1;libfaad_1;mp4mx_1;libx264_1;libopusenc_1",
 			TS + "FLV/testcard_avc_aac.flv",
 			4.023, 0.1, 110000,
 			done
@@ -122,7 +122,7 @@ describe('#progressive', () => {
 	it('should stream sample_960x400_ocean_with_audio.flv (MP3 48 kHz -> Opus) as one contiguous range', function (done) {
 		skipWithoutMse(this);
 		create_progressive_test(
-			"flvdmx_1;ffmpeg-h26x_1;isobmff_1;libx264_1;libmad_1;libopusenc_1",
+			"flvdmx_1;ffmpeg-h26x_1;mp4mx_1;libx264_1;libmad_1;libopusenc_1",
 			TS + "FLV/sample_960x400_ocean_with_audio.flv",
 			46.66, 0.1, 230000,
 			done
@@ -171,7 +171,7 @@ describe('#progressive', () => {
 			const el = document.createElement('video', { "is": "universal-video_1" });
 			el.setAttribute("src", TS + "SMK/" + file);
 			el.setAttribute("using", SOLVER);
-			el.setAttribute("with", "libsmacker_1;rgbyuv_1;isobmff_1;libx264_1;libopusenc_1");
+			el.setAttribute("with", "libsmacker_1;rgbyuv_1;mp4mx_1;libx264_1;libopusenc_1");
 			el.setAttribute("script-directory", "http://localhost:9876/base/build/dist/");
 			el.setAttribute("progressive", "");
 			el.muted = true;

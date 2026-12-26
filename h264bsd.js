@@ -32,7 +32,7 @@ describe('#h264bsd', () => {
 	it('should decode testcard.mp4 (H.264 baseline) with worker', (done) => {
 		create_structural_video_test(
 			SOLVER,
-			"isobmff_1;h264bsd_1;libx264_1",
+			"isobmff_1;h264bsd_1;mp4mx_1;libx264_1",
 			TS + "H264/testcard.mp4",
 			done,
 			['vide'],

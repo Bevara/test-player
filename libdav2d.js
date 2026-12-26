@@ -2,7 +2,7 @@ describe('#libdav2d', () => {
 	// Same "video" tag structure as libxevd.js and libdavs2.js: UVideo.ts
 	// hardcodes destination "out.mp4" and transcode ["c=avc"], so a raw video
 	// decoder always needs the encoder (libx264_1) and the mp4 muxer
-	// (isobmff_1) in the graph, and the check is structural.
+	// (mp4mx_1) in the graph, and the check is structural.
 	//
 	// The decoding itself was checked outside karma, exactly: libdav2d.a, built
 	// for WebAssembly and natively, and avmdec, the reference decoder, give the
@@ -16,7 +16,7 @@ describe('#libdav2d', () => {
 	it('should decode bbb_640x360_30fps.obu with worker', (done) => {
 		create_structural_video_test(
 			SOLVER,
-			"libdav2d_1;isobmff_1;libx264_1",
+			"libdav2d_1;mp4mx_1;libx264_1",
 			TS + "AV2/bbb_640x360_30fps.obu",
 			done,
 			['vide'],
@@ -29,7 +29,7 @@ describe('#libdav2d', () => {
 	it('should decode avm-v15.0.0-bus.352x288.l10.deltaq1.obu with worker', (done) => {
 		create_structural_video_test(
 			SOLVER,
-			"libdav2d_1;isobmff_1;libx264_1",
+			"libdav2d_1;mp4mx_1;libx264_1",
 			TS + "AV2/avm-v15.0.0-bus.352x288.l10.deltaq1.obu",
 			done,
 			['vide'],

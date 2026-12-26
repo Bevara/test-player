@@ -24,7 +24,7 @@ describe('#ffmpeg-h26x', () => {
 	it('should decode testcard.avi (H.261) with worker', (done) => {
 		create_structural_video_test(
 			SOLVER,
-			"avidmx_1;ffmpeg-h26x_1;isobmff_1;libx264_1",
+			"avidmx_1;ffmpeg-h26x_1;mp4mx_1;libx264_1",
 			TS + "H261/testcard.avi",
 			done,
 			['vide'],
@@ -35,7 +35,7 @@ describe('#ffmpeg-h26x', () => {
 	it('should decode testcard.avi (H.263) with worker', (done) => {
 		create_structural_video_test(
 			SOLVER,
-			"avidmx_1;ffmpeg-h26x_1;isobmff_1;libx264_1",
+			"avidmx_1;ffmpeg-h26x_1;mp4mx_1;libx264_1",
 			TS + "H263/testcard.avi",
 			done,
 			['vide'],

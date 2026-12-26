@@ -1,7 +1,7 @@
 describe('#libuavs3d', () => {
 	// Same "video" tag structure as libde265.js and libmpeg2.js: UVideo.ts
 	// hardcodes destination "out.mp4" and transcode ["c=avc"], so any raw video
-	// decoder needs an encoder (libx264_1) and the mp4 muxer (isobmff_1) in the
+	// decoder needs an encoder (libx264_1) and the mp4 muxer (mp4mx_1) in the
 	// graph regardless of what is being tested, and the check is functional -
 	// no hash reference - that frames traverse the chain to the encoder.
 	//
@@ -16,7 +16,7 @@ describe('#libuavs3d', () => {
 	it('should decode SFTI_640x360.avs3 with worker', (done) => {
 		create_structural_video_test(
 			SOLVER,
-			"libuavs3d_1;isobmff_1;libx264_1",
+			"libuavs3d_1;mp4mx_1;libx264_1",
 			TS + "AVS3/SFTI_640x360.avs3",
 			done,
 			['vide'],
