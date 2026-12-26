@@ -66,4 +66,31 @@ describe('#libdv', () => {
 			60
 		);
 	}).timeout(60000);
+
+	// 50 and 100 Mb/s, by a decoder of its own (dvcpro.c): on 19 files, three of
+	// them real ones of ffmpeg's test suite, its pictures are those of ffmpeg to
+	// the bit. The signals come from test_signals/tools/gen_dvcpro_samples.sh,
+	// and the tests of mxfdmx have more.
+	it('should decode DVCPRO HD in 720 lines, in QuickTime, with worker', (done) => {
+		create_structural_video_test(
+			SOLVER,
+			with_dv,
+			TS + "DV/dvcprohd_720p50.mov",
+			done,
+			['vide', 'soun'],
+			20
+		);
+	}).timeout(60000);
+
+	// the sound is in the frames
+	it('should decode a raw DVCPRO50 capture with worker', (done) => {
+		create_structural_video_test(
+			SOLVER,
+			with_dv,
+			TS + "DV/dvcpro50_ntsc.dv",
+			done,
+			['vide', 'soun'],
+			11
+		);
+	}).timeout(60000);
 });
