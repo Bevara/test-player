@@ -14,6 +14,12 @@ describe('#mesh3d', () => {
 	// the number of triangles, the area and the box of both were compared, and
 	// the drawings were looked at beside those of three.js (FBXLoader).
 	//
+	// pump.e57 comes from the tests of pye57 (MIT), bunny.e57 and colors_16_bits.e57
+	// from those of libE57Format (CC0), e57_* from tools/gen_e57_samples.py. The
+	// position and colour of every point drawn were compared with pye57, on these
+	// (but the 16 bits, which it does not read) and on nine others, one of 8.5 million
+	// points: the same, to the rounding of floats.
+	//
 	// The land_* clouds come from tools/gen_las_samples.py, autzen_trim.laz and
 	// copc.laz from the tests of PDAL. Every point (coordinates, class, colour)
 	// was compared with laspy, for LAS, and with LASzip, for LAZ, on some 400 files of
@@ -78,6 +84,11 @@ describe('#mesh3d', () => {
 		['land_degrees.laz', 'land_degrees_laz', 'LAZ 1.2, longitudes and latitudes'],
 		['autzen_trim.laz', 'autzen_trim_laz', 'LAZ 1.2, a real survey'],
 		['copc.laz', 'copc_laz', 'LAZ 1.4, COPC'],
+		['pump.e57', 'pump_e57', 'E57, a real scan in colours'],
+		['bunny.e57', 'bunny_e57', 'E57, height scale'],
+		['colors_16_bits.e57', 'colors_16_bits_e57', 'E57, colours on 16 bits'],
+		['e57_poses.e57', 'e57_poses_e57', 'E57, two scans with angles, floats and invalid points'],
+		['e57_colors.e57', 'e57_colors_e57', 'E57, colours beyond their declared range'],
 		['usd_package.usdz', 'usd_package_usdz', 'USDZ, layers in folders and a texture'],
 		['InterpolationTest.usdz', 'InterpolationTest_usdz', 'USDZ, textures and animations'],
 		['usd_compose.usda', 'usd_compose_usda', 'USD as text, variants and instances'],
@@ -118,6 +129,7 @@ describe('#mesh3d', () => {
 		['TextureSettingsTest.glb', 'TextureSettingsTest_glb', 'GLB, textures that repeat'],
 		['max2009_cube_texture_6100_binary.fbx', 'max2009_cube_texture_6100_binary_fbx', 'FBX, texture inside'],
 		['autzen_trim.laz', 'autzen_trim_laz', 'LAZ, cloud of points'],
+		['pump.e57', 'pump_e57', 'E57, cloud of points'],
 		['usd_package.usdz', 'usd_package_usdz', 'USDZ, texture'],
 		['halite.cif', 'halite_cif', 'CIF, balls and sticks'],
 	];
