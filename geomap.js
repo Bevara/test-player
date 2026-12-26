@@ -40,7 +40,8 @@ describe('#geomap', () => {
 				'img',
 				'universal-img_1',
 				SOLVER_MINIMAL,
-				"geomap_1",
+				// the WebP tiles of a map are left to the decoder of that format
+				label.includes('WebP') ? 'geomap_1;libwebp_1' : 'geomap_1',
 				TS + "GEO/" + signal,
 				TS + "out/geomap/" + ref + ".png",
 				done,
