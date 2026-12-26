@@ -12,7 +12,10 @@ describe('#scigrid', () => {
 	// where numpy overflows. The pictures are those the script wrote.
 	//
 	// The references are the pipeline outputs, and the native build gives them
-	// too.
+	// too. They date from when one filter read everything: since then libhdf5
+	// reads HDF5 and NetCDF-4 and passes the array on as NetCDF classic, which
+	// changes no pixel. A .nc file may be either, so scigrid looks first and
+	// hands it over: these take the longest way, scigrid, libhdf5, scigrid.
 	const cases = [
 		['cdf1_float_time.nc', 'CDF-1, floats, records, latitudes from the north'],
 		['cdf1_record_int16.nc', 'CDF-1, one 16-bit variable in unpadded records'],
@@ -31,12 +34,13 @@ describe('#scigrid', () => {
 	];
 
 	cases.forEach(([signal, label]) => {
+		const classic = signal.startsWith('cdf');
 		it('should draw ' + label + ' to rgb with worker', (done) => {
 			create_pixel_test(
 				'img',
 				'universal-img_1',
 				SOLVER_MINIMAL,
-				"scigrid_1",
+				classic ? "scigrid_1" : "scigrid_1;libhdf5_1",
 				TS + "SCIGRID/" + signal,
 				TS + "out/scigrid/" + signal.replace('.', '_') + ".png",
 				done,
