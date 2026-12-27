@@ -3,11 +3,11 @@ describe('#liblcevc', () => {
 	// is an enhancement layer: the file is an ordinary H.264 or HEVC stream at
 	// a low resolution, with LCEVC data in its SEI messages, and the decoder
 	// upscales the base picture and adds the residuals it carries. A player
-	// that ignores LCEVC shows the base; liblcevc_1 decodes the base itself
-	// (an ffmpeg subset with the H.264 and HEVC decoders only), applies the
-	// enhancement and outputs the full-resolution picture. It is a link on the
-	// AVC/HEVC pid isobmff_1 gives; UVideo.ts ends the chain with
-	// ["c=avc"], hence x264. SOLVER (the full solver): isobmff needs GPAC
+	// that ignores LCEVC shows the base. isobmff_1 marks such a track, which
+	// goes to liblcevc_1; that one sends the base to a decoder of H.264 or HEVC,
+	// takes its pictures back, applies the enhancement and outputs the
+	// full-resolution picture. UVideo.ts ends the chain with ["c=avc"], hence
+	// x264. SOLVER (the full solver): isobmff needs GPAC
 	// symbols the minimal one does not export.
 	//
 	// LCEVCdec.patch: built without threads (its event dispatcher started a
@@ -44,9 +44,9 @@ describe('#liblcevc', () => {
 	// Here: an H.264 track of the enhanced size (1280x720, where the base is
 	// 640x360 or 320x180) with every picture.
 	const cases = [
-		['HEVC 360p -> 720p', 'ElFuente_hevc_360p_to_720p.mp4', 10],
-		['HEVC 180p -> 720p (4x)', 'ElFuente_hevc_180p_to_720p.mp4', 10],
-		['H.264 4:2:2 10-bit 360p -> 720p', 'ElFuente_avc422_10bit_360p_to_720p.mp4', 60],
+		['HEVC 360p -> 720p', 'ElFuente_hevc_360p_to_720p.mp4', 10, 'libde265_1'],
+		['HEVC 180p -> 720p (4x)', 'ElFuente_hevc_180p_to_720p.mp4', 10, 'libde265_1'],
+		['H.264 4:2:2 10-bit 360p -> 720p', 'ElFuente_avc422_10bit_360p_to_720p.mp4', 60, 'ffmpeg-h264_1'],
 	];
 
 	function findBox(bytes, type) {
@@ -79,12 +79,12 @@ describe('#liblcevc', () => {
 		return [(bytes[o] << 8) | bytes[o + 1], (bytes[o + 2] << 8) | bytes[o + 3]];
 	}
 
-	cases.forEach(([label, file, frames]) => {
+	cases.forEach(([label, file, frames, base]) => {
 		it('should decode LCEVC ' + label + ' to H.264 in mp4 with worker', (done) => {
 			const el = document.createElement('video', { "is": "universal-video_1" });
 			el.setAttribute("src", TS + "LCEVC/" + file);
 			el.setAttribute("using", SOLVER);
-			el.setAttribute("with", "isobmff_1;liblcevc_1;mp4mx_1;libx264_1");
+			el.setAttribute("with", "isobmff_1;liblcevc_1;" + base + ";mp4mx_1;libx264_1");
 			el.setAttribute("script-directory", "http://localhost:9876/base/build/dist/");
 			el.setAttribute("test", "");
 			document.body.appendChild(el);
