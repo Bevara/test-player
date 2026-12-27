@@ -33,4 +33,10 @@ describe('#libde265', () => {
 			.catch(done);
 	}).timeout(400000);
 
+	// 10 bits in 4:2:2, that libx264 does not take as they are: the filter
+	// brings the pictures to 8 bits, 4:2:0. Until 1.0.15 the encoder was left out
+	// and the output was uncompressed video. A test card made with ffmpeg and x265.
+	it('should decode HEVC 4:2:2 10 bits to H.264', (done) => {
+		create_structural_video_test(SOLVER, "isobmff_1;libde265_1;mp4mx_1;libx264_1", TS + "HEVC/testcard_422_10bit.mp4", done, ['vide'], 25);
+	}).timeout(60000);
 });
