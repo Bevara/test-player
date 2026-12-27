@@ -1,28 +1,27 @@
 describe('#ffmpeg-ffv1', () => {
 	// FFV1 is the one codec here whose reference implementation is ffmpeg
-	// itself: it was designed inside ffmpeg and there is no second decoder to
-	// build against. So this is ffmpeg configured with --disable-everything and
-	// the FFV1 decoder alone, which is 774 Ko of WebAssembly - the same source
-	// built with ffmpeg's defaults costs 14,8 Mo.
+	// itself: it was designed inside ffmpeg. So this is libavcodec with the FFV1
+	// decoder alone, 96 KB once compressed.
 	//
-	// FFV1 has no codec table entry upstream in ff_common.c, so nothing could
-	// route an FFV1 pid to ffdec even though GPAC has had GF_CODECID_FFV1 all
-	// along; the module adds the mapping, and avidmx names the fourcc.
+	// The pictures are brought to 8 bits, 4:2:0, for libx264. Before the encoding,
+	// 21 formats of pixels (YUV of every subsampling, grey, RGB, 8 to 16 bits) were
+	// compared with ffmpeg: the same bytes on 8 bits, at most 1 of difference (2
+	// for RGB) where a deeper sample is rounded.
 	//
-	// FFV1 is lossless, so the only loss in this chain is x264's own
-	// re-encoding: 50 frames of 320x180, 63.4 dB PSNR against a native ffmpeg
-	// decode of the same file.
+	// The samples of the PCM track are those of the file, bit for bit.
 	//
-	// SOLVER (the full solver), not mm_solver_minimal_1.0.1: isobmff needs about fifty GPAC symbols
-	// the minimal solver does not export (see libalac.js for the detail).
-	it('should decode testcard.avi (FFV1) with worker', (done) => {
-		create_structural_video_test(
-			SOLVER,
-			"avidmx_1;ffmpeg-ffv1_1;mp4mx_1;libx264_1",
-			TS + "FFV1/testcard.avi",
-			done,
-			['vide'],
-			50
-		);
-	}).timeout(120000);
+	// Signals: testcard.avi is a synthetic pattern, the others come from
+	// test_signals/tools/gen_matroska_samples.py. The numbers of pictures are
+	// those of ffprobe -count_frames.
+	const cases = [
+		['4:2:0 in AVI', 'avidmx_1', 'testcard.avi', ['vide'], 50],
+		['4:2:2 on 10 bits and PCM on 24 bits, as archives keep them, in Matroska', 'webmdmx_1', 'archive_422_10.mkv', ['vide', 'soun'], 75],
+		['RGB on 16 bits in Matroska', 'webmdmx_1', 'rgb_16.mkv', ['vide'], 25],
+		['grey on 10 bits in Matroska', 'webmdmx_1', 'grey_10.mkv', ['vide'], 25],
+	];
+	cases.forEach(([label, demuxer, file, tracks, pictures]) => {
+		it('should decode FFV1 ' + label + ' with worker', (done) => {
+			create_structural_video_test(SOLVER, demuxer + ";ffmpeg-ffv1_1;mp4mx_1;libx264_1", TS + 'FFV1/' + file, done, tracks, pictures);
+		}).timeout(120000);
+	});
 });

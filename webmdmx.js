@@ -8,6 +8,7 @@ describe('#webmdmx', () => {
 	// ac3_stripped.mkv lost their first two bytes, which the track holds once.
 	//
 	// References are the pipeline output, saved as the chain produced it.
+	// PCM, that is only read beside a picture, is in ffmpeg-ffv1.js.
 	const files = [
 		['truehd.mkv', 'TrueHD in 5.1', 'ffmpeg-truehd_1', 'ffmpeg-truehd/surround_5.1'],
 		['flac.mkv', 'FLAC', 'libflac_1', 'webmdmx/flac'],
