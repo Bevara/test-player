@@ -1,30 +1,27 @@
 describe('#libqoi', () => {
-	// KNOWN BUG (found while trying to add a real reference here): this
-	// decode currently fails - "No suitable filter to adapt caps between
-	// pid qoi_logo.qoi in filter qoidec to filter writegen, disconnecting
-	// pid!" then "exit code 1" (same failure with out="rgb" too, not
-	// specific to "rgba") - qoidec's output pixel format has no
-	// registered path to writegen's output (a separate, pre-existing
-	// GPAC filter-graph issue, not something a reference file can paper
-	// over). create_test's null-reference path only checks that
-	// decodingPromise *resolves*, which it still does (with an
-	// effectively empty/broken blob) even when the internal pipeline
-	// errors out like this - so this test currently reports SUCCESS
-	// without actually validating the decode. Left as-is rather than
-	// generating a reference from broken output or silently turning this
-	// green test red; needs the underlying pixel-format-adaptation bug
-	// fixed first.
-	it('should decode qoi_logo.qoi to rgba with worker', (done) => {
-		create_test('img',
-			'universal-img_1',
-			SOLVER_MINIMAL,
-			"libqoi_1",
-			TS + "qoi/qoi_logo.qoi",
-			null,
-			done,
-			"rgba",
-			false,
-			false
-		);
-	}).timeout(30000);
+	// Pixel comparison (create_pixel_test), PNG not being reproducible byte for
+	// byte. The references are what the chain gives, once found identical to
+	// ffmpeg's qoi decoder on the three colours of every pixel.
+	//
+	// The filter always gives RGB: transparency is left out, and what comes out
+	// is the colour that the file holds, even under a transparent pixel.
+	const pictures = {
+		'kodim23': 'a photograph, RGB',
+		'testcard_rgba': 'RGBA, 14584 pixels partly or fully transparent',
+		'qoi_logo': 'RGBA, mostly transparent'
+	};
+	for (const name of Object.keys(pictures)) {
+		it('should decode ' + name + '.qoi (' + pictures[name] + ')', (done) => {
+			create_pixel_test(
+				'img',
+				'universal-img_1',
+				SOLVER_MINIMAL,
+				"libqoi_1",
+				TS + "qoi/" + name + ".qoi",
+				TS + "out/libqoi/" + name + ".png",
+				done,
+				"rgb"
+			);
+		}).timeout(30000);
+	}
 });
