@@ -104,4 +104,27 @@ describe('#liblame', () => {
 	it('should encode stereo at 44.1 kHz, in place', () => encodeAndCompare("out/libape/ff-16b-2c-44100hz.wav", 2, 22)).timeout(120000);
 	it('should encode mono, in place', () => encodeAndCompare("out/libflac/ff-16b-1c-44100hz.wav", 1, 12)).timeout(120000);
 	it('should mix 5.1 down to stereo, in place', () => encodeAndCompare("out/libdsd/testcard_dsd64_51_dsf.wav", 2, 22)).timeout(120000);
+
+	// Until 2026-12-27 24-bit sound went into the mp4 as it was, and a first
+	// repair lost the first second: the delay was counted in milliseconds.
+	it('should encode 24-bit sound, from recit24bit.flac', async () => {
+		const el = document.createElement('audio', { "is": "universal-audio_1" });
+		el.setAttribute("src", TS + "recit24bit.flac");
+		el.setAttribute("using", SOLVER);
+		el.setAttribute("with", "libflac_1;libmp3lame_1;mp4mx_1");
+		el.setAttribute("out", "mp4");
+		el.setAttribute("script-directory", "http://localhost:9876/base/build/dist/");
+		el.setAttribute("use-worker", "");
+		el.setAttribute("test", "");
+		document.body.appendChild(el);
+		try {
+			const mp4 = await (await fetch(await el.decodingPromise)).arrayBuffer();
+			const text = new TextDecoder('latin1').decode(new Uint8Array(mp4));
+			if (text.includes('ipcm') || !text.includes('.mp3')) throw new Error('the sound is not MP3');
+			if (editStart(mp4, text) !== DELAY) throw new Error('the sound starts at sample ' + editStart(mp4, text) + ' and not ' + DELAY);
+			if (mp4.byteLength > 300000) throw new Error('9 s in ' + mp4.byteLength + ' bytes');
+		} finally {
+			el.remove();
+		}
+	}).timeout(120000);
 });
