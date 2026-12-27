@@ -3,9 +3,8 @@ describe('#libwma', () => {
 	// reproducible.
 	//
 	// Rockbox's fixed-point libwma (WMA v1 and v2, from FFmpeg's decoder),
-	// behind the filter's own ASF reader (wma_decode.c). The filter takes the
-	// whole file and outputs 16-bit PCM; the decoder's delay of one frame is
-	// kept at the start, as Rockbox plays it.
+	// behind asfdmx, that reads the container. It outputs 16-bit PCM, without the
+	// two frames that libwma and the encoder add at the start.
 	//
 	// Where the signals come from: test_signals/tools/gen_wma_samples.sh, 5 s
 	// of TTA/testcard.tta encoded by ffmpeg's wmav1 and wmav2 encoders, at the
@@ -17,8 +16,7 @@ describe('#libwma', () => {
 	// What was checked (test_signals/tools/check_wma_samples.py): ffmpeg's
 	// floating-point WMA decoder, an independent implementation, gives the
 	// same samples within 2 on the 16-bit scale (1 on five of the six files),
-	// once Rockbox's output is moved back by two frames; and the pipeline
-	// output is identical to the same code built natively. That comparison
+	// and as many of them. That comparison
 	// is what found a Rockbox bug on WMA v1 at 1024-sample frames: sqrt(512)
 	// truncated to 22 scaled the output by 0.972; rockbox-wma.patch in
 	// third_parties keeps it in fixed point.
@@ -39,7 +37,7 @@ describe('#libwma', () => {
 			create_test('audio',
 				'universal-audio_1',
 				SOLVER_MINIMAL,
-				"libwma_1",
+				"asfdmx_1;libwma_1",
 				TS + "WMA/" + name + ".wma",
 				TS + "out/libwma/" + name + ".wav",
 				done,
