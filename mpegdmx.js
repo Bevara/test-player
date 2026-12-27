@@ -83,4 +83,18 @@ describe('#mpegdmx', () => {
 			100
 		);
 	}).timeout(60000);
+
+	// A .mpg may be a bare video stream. Named as the only reader of .mpg files,
+	// the demultiplexer hands it over whole. Checked by hand without "with" too,
+	// where the solver finds both filters by itself.
+	it('should hand over a .mpg that is a bare MPEG-1 stream with worker', (done) => {
+		create_structural_video_test(
+			SOLVER,
+			"mpegdmx_1;mp4mx_1;libx264_1;libmpeg2_1",
+			TS + "mpeg1/centaur_1.mpg",
+			done,
+			['vide'],
+			419
+		);
+	}).timeout(60000);
 });
