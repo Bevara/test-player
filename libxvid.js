@@ -8,10 +8,10 @@ describe('#libxvid', () => {
 	// byte for byte; those of the test card are within 67 dB, the inverse
 	// transforms of the two decoders being different.
 	it('should decode MPEG-4 with B pictures', (done) => {
-		create_structural_video_test(SOLVER, "avidmx_1;libxvid_1;mp4mx_1;libx264_1", TS + "XVID/testcard_bframes.avi", done, ['vide'], 50);
+		create_structural_video_test(SOLVER, "avidmx_1;libxvid_1;mp4mx_1;libx264_1", TS + "xvid/testcard_bframes.avi", done, ['vide'], 50);
 	}).timeout(60000);
 
 	it('should decode an Xvid film with its MP3 sound', (done) => {
-		create_structural_video_test(SOLVER, "avidmx_1;libxvid_1;libmad_1;mp4mx_1;libx264_1;libopusenc_1", TS + "XVID/Big_Buck_Bunny_Trailer_400p.avi", done, ['vide', 'soun'], 813);
+		create_structural_video_test(SOLVER, "avidmx_1;libxvid_1;libmad_1;mp4mx_1;libx264_1;libopusenc_1", TS + "xvid/Big_Buck_Bunny_Trailer_400p.avi", done, ['vide', 'soun'], 813);
 	}).timeout(120000);
 });
