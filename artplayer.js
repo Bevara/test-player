@@ -45,13 +45,16 @@ describe('#art-player', () => {
 		if (!probe.getContext('webgl2') && !probe.getContext('webgl')) return this.skip();
 		const dist = "http://localhost:9876/base/build/dist/";
 		if (!customElements.get('art-player_1')) {
-			await new Promise((resolve, reject) => {
+			const load = (from) => new Promise((resolve, reject) => {
 				const script = document.createElement('script');
-				script.src = dist + "art-player_1.js";
+				script.src = from + "art-player_1.js";
 				script.onload = resolve;
 				script.onerror = () => reject(new Error('art-player_1.js does not load'));
 				document.head.appendChild(script);
 			});
+			// the build of the player does not make this tag, which is built from ArtPlayer:
+			// where nobody put it in dist (Jenkins), the published one is tested
+			await load(dist).catch(() => load("https://registry.bevara.ddns.net/accessors/"));
 		}
 		const pause = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 		const el = document.createElement('canvas', { "is": "art-player_1" });
