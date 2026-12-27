@@ -24,7 +24,7 @@ describe('vpcc', () => {
 				'img',
 				'universal-img_1',
 				SOLVER_MINIMAL,
-				"vpcc_1;mesh3d_1",
+				"vpcc_1;libde265_1;mesh3d_1",
 				TS + "VPCC/" + signal + ".vpcc",
 				TS + "out/vpcc/" + signal + ".png",
 				done,
@@ -44,7 +44,7 @@ describe('vpcc', () => {
 
 	scenes.forEach(([signal, label]) => {
 		it('should compose ' + label + ' into a canvas', function (done) {
-			create_canvas_view_test(this, SOLVER, "vpcc_1;mesh3d_1", TS + "VPCC/" + signal + ".vpcc", TS + "out/vpcc/" + signal + "_canvas.png", 24, done);
+			create_canvas_view_test(this, SOLVER, "vpcc_1;libde265_1;mesh3d_1", TS + "VPCC/" + signal + ".vpcc", TS + "out/vpcc/" + signal + "_canvas.png", 24, done);
 		}).timeout(60000);
 	});
 });
