@@ -43,23 +43,27 @@ describe('#art-player', () => {
 		this.timeout(60000);
 		const probe = document.createElement('canvas');
 		if (!probe.getContext('webgl2') && !probe.getContext('webgl')) return this.skip();
-		const dist = "http://localhost:9876/base/build/dist/";
+		const solver = "mm_solver_1.0.19";
+		// the build of the player makes neither this tag, which is built from ArtPlayer, nor
+		// this version of the solver: where nobody put them in dist (Jenkins), the published
+		// tag, solver and filters are tested
+		const built = "http://localhost:9876/base/build/dist/";
+		const published = "https://registry.bevara.ddns.net/accessors/";
+		const has = async (file) => (await fetch(built + file, { method: "HEAD" })).ok;
+		const dist = await has("art-player_1.js") && await has(solver + ".js") ? built : published;
 		if (!customElements.get('art-player_1')) {
-			const load = (from) => new Promise((resolve, reject) => {
+			await new Promise((resolve, reject) => {
 				const script = document.createElement('script');
-				script.src = from + "art-player_1.js";
+				script.src = dist + "art-player_1.js";
 				script.onload = resolve;
 				script.onerror = () => reject(new Error('art-player_1.js does not load'));
 				document.head.appendChild(script);
 			});
-			// the build of the player does not make this tag, which is built from ArtPlayer:
-			// where nobody put it in dist (Jenkins), the published one is tested
-			await load(dist).catch(() => load("https://registry.bevara.ddns.net/accessors/"));
 		}
 		const pause = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 		const el = document.createElement('canvas', { "is": "art-player_1" });
 		el.setAttribute("src", TS + source.src);
-		el.setAttribute("using", "mm_solver_1.0.19");
+		el.setAttribute("using", solver);
 		el.setAttribute("with", source.filters);
 		el.setAttribute("script-directory", dist);
 		el.setAttribute("style", "width: 320px; height: 180px");
