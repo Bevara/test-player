@@ -8,7 +8,38 @@ describe('#art-player', () => {
 	// The time read is the one the solver reports for the frame or the sound it
 	// presents, not the one asked for: canvas.properties(), not canvas.currentTime.
 	// The canvas draws with WebGL: skipped without it (run_test.mjs --gpu).
-	const seeks = (noloop) => async function () {
+	const MP4 = { src: "H264V_AACA.m4v", filters: "isobmff_1;openh264_1;libfaad_1", targets: [20, 6, 31], again: 12 };
+	// AVI: up to avidmx 1.0.13 the picture jumped and kept the old time; the MP3 was
+	// silent after a seek, the demuxer having skipped it to its end. libmad 1.0.15 also
+	// sent first a frame of the position left: the outputs waited for its clock.
+	const AVI = { src: "xvid/Big_Buck_Bunny_Trailer_400p.avi", filters: "avidmx_1;libxvid_1;libmad_1", targets: [20, 6, 29], again: 12, sound: true };
+
+	// what goes to the speakers, listened to on its way
+	const listen = () => {
+		const connect = AudioNode.prototype.connect;
+		let analyser = null;
+		AudioNode.prototype.connect = function (to, ...rest) {
+			if (to instanceof AudioDestinationNode) {
+				analyser = this.context.createAnalyser();
+				connect.call(this, analyser);
+			}
+			return connect.call(this, to, ...rest);
+		};
+		return {
+			silent: () => {
+				if (!analyser) return true;
+				// no click in this page: Chrome holds the sound back unless it is started
+				// with --autoplay-policy=no-user-gesture-required
+				if (analyser.context.state !== 'running') return false;
+				const samples = new Float32Array(analyser.fftSize);
+				analyser.getFloatTimeDomainData(samples);
+				return !samples.some((s) => Math.abs(s) > 0.0005);
+			},
+			stop: () => { AudioNode.prototype.connect = connect; }
+		};
+	};
+
+	const seeks = (source, noloop) => async function () {
 		this.timeout(60000);
 		const probe = document.createElement('canvas');
 		if (!probe.getContext('webgl2') && !probe.getContext('webgl')) return this.skip();
@@ -24,12 +55,13 @@ describe('#art-player', () => {
 		}
 		const pause = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 		const el = document.createElement('canvas', { "is": "art-player_1" });
-		el.setAttribute("src", TS + "H264V_AACA.m4v");
+		el.setAttribute("src", TS + source.src);
 		el.setAttribute("using", "mm_solver_1.0.19");
-		el.setAttribute("with", "isobmff_1;openh264_1;libfaad_1");
+		el.setAttribute("with", source.filters);
 		el.setAttribute("script-directory", dist);
 		el.setAttribute("style", "width: 320px; height: 180px");
 		if (noloop) el.setAttribute("noloop", "");
+		const speakers = listen();
 		document.body.appendChild(el);
 		const host = el.closest('.art-player-host');
 		const until = async (what, ms, test) => {
@@ -49,24 +81,26 @@ describe('#art-player', () => {
 				const time = await reported();
 				return time > target + 0.5 && time < target + 4 && Math.abs(el.currentTime - time) < 1;
 			});
+			if (source.sound) await until(`sound from ${target}`, 2000, () => !speakers.silent());
 		};
 		try {
 			await until('start', 20000, () => el.readyState === 4 && el.duration > 0);
-			await seek(20, 3000);	// the first one, forward: 15 s and more before
-			await seek(6, 3000);
-			await seek(31, 3000);
+			// the first one is forward: 15 s and more before
+			for (const target of source.targets) await seek(target, 3000);
 			let ended = false;
 			await until('end', 10000, async () => {
 				const time = await reported();
 				ended = noloop ? el.ended : time >= 0 && time < 5;
 				return ended;
 			});
-			await seek(12, noloop ? 10000 : 3000);
+			await seek(source.again, noloop ? 10000 : 3000);
 		} finally {
+			speakers.stop();
 			(host || el).remove();
 		}
 	};
 
-	it('should seek while playing, and once the source loops', seeks(false));
-	it('should seek while playing, and once the source is over', seeks(true));
+	it('should seek while playing, and once the source loops', seeks(MP4, false));
+	it('should seek while playing, and once the source is over', seeks(MP4, true));
+	it('should seek in an AVI, picture and sound', seeks(AVI, false));
 });
