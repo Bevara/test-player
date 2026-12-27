@@ -69,7 +69,7 @@ describe('#libjxl', () => {
     create_test('img',
       'universal-img_1',
       SOLVER_MINIMAL,
-      "libjxl_1;libjpeg_1",
+      "libjxl_1;libjpegenc_1",
       TS + "JXL/test.jxl",
       TS + "out/jxl/test.jpg",
       done,
