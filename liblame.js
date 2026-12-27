@@ -11,11 +11,28 @@ describe('#liblame', () => {
 	// Thresholds: 3 dB or so under what is measured, which is also what ffmpeg's
 	// libmp3lame gives at the same 128 kb/s.
 	//
+	// Recent versions of Chrome (156 and 159 seen, not 150) cut the delay of an MP3 in
+	// mp4 twice, in ffmpeg's files as in ours: the sound then starts 1105 samples too
+	// early. The edit list is therefore read in the file, where it must say 1105, and
+	// the comparison starts 1105 samples further when the browser has cut that much
+	// too much. Any other shift still fails.
+	//
 	// The module is libmp3lame_1, liblame is its repository.
 
 	/* channel -> gain on the left and on the right, as enc_lame.c mixes 5.1 */
 	const G = Math.SQRT1_2, SUM = 1 + 2 * G;
 	const MIX_51 = [[1, 0], [0, 1], [G, G], [0, 0], [G, 0], [0, G]].map(g => g.map(x => x / SUM));
+
+	/* encoder and decoder delay, at the rates of MPEG-1 */
+	const DELAY = 576 + 529;
+
+	/* where the first edit of the file starts, in samples */
+	function editStart(mp4, text) {
+		const elst = text.indexOf('elst');
+		if (elst < 0) return 0;
+		const v = new DataView(mp4, elst + 4);
+		return v.getUint8(0) ? Number(v.getBigInt64(16)) : v.getInt32(12);
+	}
 
 	function readWav(buf) {
 		const v = new DataView(buf);
@@ -51,25 +68,30 @@ describe('#liblame', () => {
 			if (text.indexOf('ipcm') !== -1 || text.indexOf('.mp3') === -1)
 				throw new Error("Regression: the sound was not encoded to MP3, mp4mx took the PCM as it is");
 
+			if (editStart(mp4, text) !== DELAY)
+				throw new Error("Regression: the edit list starts at " + editStart(mp4, text) + ", expected " + DELAY);
+
 			const src = readWav(await (await fetch(TS + file)).arrayBuffer());
 			const out = await new OfflineAudioContext(1, 1, src.rate).decodeAudioData(mp4);
 			if (out.numberOfChannels !== channels)
 				throw new Error("Regression: " + out.numberOfChannels + " channels instead of " + channels);
-			if (out.length < src.n - 1)
+			// MP3 stops at 48 kHz, to which LAME brings the 88.2 kHz source
+			const cut = out.length < src.n - 1 ? Math.round(DELAY * src.rate / Math.min(src.rate, 48000)) : 0;
+			if (out.length + cut < src.n - 1)
 				throw new Error("Regression: " + out.length + " samples, the source has " + src.n);
 
 			for (let c = 0; c < channels; c++) {
 				const got = out.getChannelData(c);
 				let signal = 0, noise = 0;
-				for (let i = 0; i < src.n; i++) {
+				for (let i = cut; i < src.n; i++) {
 					let s = 0;
 					if (src.channels === 6) for (let k = 0; k < 6; k++) s += src.at(k, i) * MIX_51[k][c];
 					else s = src.at(c, i);
 					signal += s * s;
-					noise += (s - got[i]) * (s - got[i]);
+					noise += (s - got[i - cut]) * (s - got[i - cut]);
 				}
 				const snr = 10 * Math.log10(signal / noise);
-				console.log(file + ' channel ' + c + ': ' + snr.toFixed(2) + ' dB, ' + out.length + '/' + src.n);
+				console.log(file + ' channel ' + c + ': ' + snr.toFixed(2) + ' dB, ' + out.length + '/' + src.n + (cut ? ', delay cut twice by the browser' : ''));
 				if (!(snr >= minSnr))
 					throw new Error("Regression: channel " + c + " is at " + snr.toFixed(1) + " dB of the source, expected " + minSnr + " or more");
 			}
