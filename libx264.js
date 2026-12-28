@@ -61,4 +61,32 @@ describe('#libx264', () => {
 		encodedColour("mpegdmx_1;libmpeg2_1;libmad_1;mp4mx_1;libx264_1;libopusenc_1", "PS/testcard_vcd.mpg")
 			.then(colour => expect(colour).to.equal(null))
 	).timeout(60000);
+
+	// x264 counts time in the clock of the source, which is not always the
+	// numerator of its frame rate: 1000 against 1000000000 or 60 in WebM. Until
+	// 1.0.14 it was given the latter, and spread its bit rate over a wrong
+	// duration: the first file came out in 20 KB, unrecognisable, and the
+	// second in 19 MB. They now weigh about 1 MB each, for 10 s in 640x360.
+	const encodedSize = (modules, signal) => {
+		const el = document.createElement('video', { "is": "universal-video_1" });
+		el.setAttribute("src", TS + signal);
+		el.setAttribute("using", SOLVER);
+		el.setAttribute("with", modules);
+		el.setAttribute("script-directory", "http://localhost:9876/base/build/dist/");
+		el.setAttribute("test", "");
+		document.body.appendChild(el);
+		return el.decodingPromise
+			.then(src => fetch(src))
+			.then(resp => resp.arrayBuffer())
+			.then(buf => buf.byteLength)
+			.finally(() => el.remove());
+	};
+
+	[
+		['a frame rate given in nanoseconds', "webmdmx_1;libvpx_1;mp4mx_1;libx264_1", "VP9/UshaikaRiverEmb_640x360.webm"],
+		['a frame rate that is not a divisor of the clock', "webmdmx_1;libaom_1;mp4mx_1;libx264_1", "AV1/CityHall_640x360.webm"],
+	].forEach(([what, modules, signal]) =>
+		it('should keep a sensible size with ' + what, () =>
+			encodedSize(modules, signal).then(bytes => expect(bytes).to.be.within(400000, 3000000))
+		).timeout(60000));
 });
