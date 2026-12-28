@@ -42,6 +42,13 @@ describe('#mesh3d', () => {
 	// what gemmi reads: no difference, but for 3 files that lack their symmetry
 	// operations and are refused.
 	//
+	// The compressed glTF: CesiumMilkTruck and RiggedFigure are the Draco samples of
+	// Khronos, MeshoptCubeTest its meshopt sample (one row of cubes per kind of
+	// compression), put in one file by tools/pack_gltf.py; Fox_meshopt is Fox.glb
+	// through gltfpack -cc. MeshoptCubeTest gives the same pixels as its
+	// uncompressed twin; the others lose precision when compressed, and are 35 to
+	// 48 dB from the drawings of their originals.
+	//
 	// The references are the pipeline outputs. The renderer built natively
 	// gives them pixel for pixel with -ffp-contract=off; with fused
 	// multiply-adds, a few tens of pixels differ.
@@ -54,7 +61,12 @@ describe('#mesh3d', () => {
 		usdz: 'meshusd_1', usda: 'meshusd_1', usdc: 'meshusd_1',
 		las: 'meshscan_1', laz: 'meshscan_1', e57: 'meshscan_1', cif: 'meshcif_1',
 	};
-	const filters = (signal) => [readers[signal.split('.').pop()], 'mesh3d_1'].filter(Boolean).join(';');
+	// the geometry of a compressed glTF goes through one more filter and back
+	const helpers = {
+		'CesiumMilkTruck_draco.glb': 'meshdraco_1', 'RiggedFigure_draco.glb': 'meshdraco_1',
+		'MeshoptCubeTest.glb': 'meshopt_1', 'Fox_meshopt.glb': 'meshopt_1',
+	};
+	const filters = (signal) => [readers[signal.split('.').pop()], helpers[signal], 'mesh3d_1'].filter(Boolean).join(';');
 
 	const cases = [
 		['BoxTextured_embedded.gltf', 'BoxTextured_embedded_gltf', 'glTF with its data inside'],
@@ -115,6 +127,10 @@ describe('#mesh3d', () => {
 		['ATP.cif', 'ATP_cif', 'mmCIF, one component'],
 		['1BNA.cif', '1BNA_cif', 'mmCIF, DNA'],
 		['4HHB.cif', '4HHB_cif', 'mmCIF, protein with its ligands'],
+		['CesiumMilkTruck_draco.glb', 'CesiumMilkTruck_draco_glb', 'GLB, Draco, texture'],
+		['RiggedFigure_draco.glb', 'RiggedFigure_draco_glb', 'GLB, Draco, skeleton'],
+		['MeshoptCubeTest.glb', 'MeshoptCubeTest_glb', 'GLB, meshopt, every mode and filter'],
+		['Fox_meshopt.glb', 'Fox_meshopt_glb', 'GLB, meshopt, made by gltfpack'],
 		['usd_primvars.usdc', 'usd_primvars_usdc', 'USD, colours and normals of every interpolation'],
 		['usd_inst.usdc', 'usd_inst_usdc', 'USD, point instancer'],
 		['usd_skel.usdc', 'usd_skel_usdc', 'USD, skeleton'],
@@ -143,6 +159,7 @@ describe('#mesh3d', () => {
 		['knot_viscam.stl', 'knot_viscam_stl', 'STL, colours'],
 		['TextureSettingsTest.glb', 'TextureSettingsTest_glb', 'GLB, textures that repeat'],
 		['max2009_cube_texture_6100_binary.fbx', 'max2009_cube_texture_6100_binary_fbx', 'FBX, texture inside'],
+		['CesiumMilkTruck_draco.glb', 'CesiumMilkTruck_draco_glb', 'GLB, Draco'],
 		['autzen_trim.laz', 'autzen_trim_laz', 'LAZ, cloud of points'],
 		['pump.e57', 'pump_e57', 'E57, cloud of points'],
 		['usd_package.usdz', 'usd_package_usdz', 'USDZ, texture'],
